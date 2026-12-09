@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Sturmwurf Island</title>
-<meta name="claude:search" content="Sturmwurf Island ist ein Würfel-Brettspiel für das Handy, ähnlich wie Monopoly GO. Man würfelt mit Multiplikator, zieht über ein 3D-Rundbrett mit 32 Feldern, schaltet 100 Inseln mit eigenem Design frei, greift echte Freunde an, baut Straßen bis Stufe 5 aus und sammelt dafür Lamas bis zum Goldenen Lama, kauft Würfel-Skins und Spielfiguren, plündert Höhlen, greift Gegner an und baut Wahrzeichen auf der eigenen Insel. Beim Start meldet man sich mit seinem Claude-Konto an, damit der Spielstand gespeichert bleibt. Gestaltet im knalligen, comichaften Battle-Royale-Look mit Seltenheitsfarben, Sturmring und dicken Buttons.">
+<meta name="claude:search" content="Sturmwurf Island ist ein Würfel-Brettspiel für das Handy, ähnlich wie Monopoly GO. Man würfelt mit Multiplikator, zieht über ein 3D-Rundbrett mit 36 Feldern, sammelt Karten-Sets im Album, schaltet 100 Inseln mit eigenem Design frei, greift echte Freunde an, baut Straßen bis Stufe 5 aus und sammelt dafür Lamas bis zum Goldenen Lama, kauft Würfel-Skins und Spielfiguren, plündert Höhlen, greift Gegner an und baut Wahrzeichen auf der eigenen Insel. Beim Start meldet man sich mit seinem Claude-Konto an, damit der Spielstand gespeichert bleibt. Gestaltet im knalligen, comichaften Battle-Royale-Look mit Seltenheitsfarben, Sturmring und dicken Buttons.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c2363">
 <link rel="icon" href="icon-192.png">
@@ -81,7 +81,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 <style>
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .stage{perspective:900px;perspective-origin:50% 10%;width:92%;margin:0 auto -6%;padding-top:5%}
-.board{position:relative;transform:rotateX(40deg);transform-origin:50% 55%;transform-style:preserve-3d;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:10px 4px;padding:8px 7px 16px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#1b2f7a,#070f33 80%);box-shadow:0 60px 40px rgba(0,0,0,.4),0 70px 90px rgba(155,69,255,.6);max-height:calc(100vh - 250px);max-width:calc(100vh - 250px);max-height:calc(100svh - 250px);max-width:calc(100svh - 250px);margin:0 auto}
+.board{position:relative;transform:rotateX(40deg);transform-origin:50% 55%;transform-style:preserve-3d;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:9px 3px;padding:8px 7px 16px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#1b2f7a,#070f33 80%);box-shadow:0 60px 40px rgba(0,0,0,.4),0 70px 90px rgba(155,69,255,.6);max-height:calc(100vh - 250px);max-width:calc(100vh - 250px);max-height:calc(100svh - 250px);max-width:calc(100svh - 250px);margin:0 auto}
 .board::before{content:'';position:absolute;inset:-4px;border-radius:23px;background:conic-gradient(from var(--ang),#9b45ff,#259dff,#2bc4a0,#ffe03d,#ff4d6d,#9b45ff);z-index:-1;transform:translateZ(-1px)}
 @keyframes edge{to{--ang:360deg}}
 .t{--a:#d5dde8;--b:#7d8a9e;border-radius:8px;cursor:default;background:radial-gradient(circle at 50% 28%,var(--a),var(--b) 78%);border:2px solid rgba(255,255,255,.6);box-shadow:inset 0 -5px 0 rgba(0,0,0,.32),inset 0 0 12px rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;transform-style:preserve-3d;transform:translateZ(12px);transition:transform .2s,box-shadow .2s}
@@ -90,8 +90,8 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .t svg{width:58%;height:48%;position:relative;transform-origin:50% 100%;transform:rotateX(-45deg);filter:drop-shadow(0 3px 1px rgba(0,0,0,.4))}
 .t span{position:relative;font-family:'Lilita One';font-size:13px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
 .t.u{--a:#9cf06e;--b:#2f9a1e}.t.r{--a:#7fd0ff;--b:#1269d6}.t.e{--a:#dc9bff;--b:#7420c9}.t.l{--a:#ffd36b;--b:#e0650a}
-.t.friend{--a:#a8f0ff;--b:#5a2bd6}
-@media(max-width:420px){.t span{font-size:10.5px}.lv i{width:3px;height:3px}}
+.t.friend{--a:#a8f0ff;--b:#5a2bd6}.t.card{--a:#ffb3e6;--b:#c2186f}
+@media(max-width:420px){.t span{font-size:10px}.t.k span{font-size:7.5px}.lv i{width:3px;height:3px}.lv{gap:1px;top:2px}}
 .t.loot{--a:#fff07a;--b:#e08a00}.t.storm{--a:#c89bff;--b:#4b148f}.t.shield{--a:#8ff0ff;--b:#0d7fa8}.t.raid{--a:#ff9b6b;--b:#b32c12}.t.atk{--a:#ff7aa2;--b:#a3123f}.t.start{--a:#fff6a8;--b:#f5a800;color:#2a1a00}.t.start span{text-shadow:none}.t.ship{--a:#8ff7d9;--b:#138a6d}.t.tax{--a:#9aa6bb;--b:#3a4458}
 @keyframes shine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
 .t.k svg{width:62%;height:52%}
@@ -120,7 +120,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .fc{position:fixed;width:26px;height:26px;z-index:30;pointer-events:none;transition:transform .65s cubic-bezier(.5,-.4,.7,1),opacity .65s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.fc svg{width:100%;height:100%}
 .slab{position:absolute;left:-4px;right:-4px;top:calc(100% + 4px);height:44px;transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 18px 18px;background:linear-gradient(#24409e,#0c1d5c 45%,#050b26);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 #9b45ff;pointer-events:none}
 .slab::after{content:'';position:absolute;left:8%;right:8%;top:42%;height:5px;border-radius:4px;background:repeating-linear-gradient(90deg,#ffe03d 0 18px,transparent 18px 30px);opacity:.75}
-.mid{grid-area:2/2/9/9;border-radius:14px;overflow:hidden;background:#1574d6;border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 8px 22px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,30,90,.35)}
+.mid{grid-area:2/2/10/10;border-radius:14px;overflow:hidden;background:#1574d6;border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 8px 22px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,30,90,.35)}
 .mid svg{width:100%;height:100%;display:block}
 .ringl{position:absolute;inset:0;pointer-events:none;animation:spin 18s linear infinite;will-change:transform}.ringl svg{width:100%;height:100%;display:block}
 .mid{position:relative}
@@ -163,6 +163,25 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .tb:disabled{opacity:1}
 .tabs{display:flex;gap:8px;margin:4px 0 10px}.tabs button{flex:1;min-height:44px;border-radius:10px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);font-family:'Lilita One';font-size:18px}.tabs button.on{background:var(--y);color:#2a1a00;border-color:#fff7b0}
 .skc .hero{width:84px;height:84px;margin:0 auto 4px;display:block;filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0}
+.kc{--kc:var(--c);position:relative;aspect-ratio:3/4;border-radius:12px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.28)),var(--kc);border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 16px rgba(255,255,255,.25)}
+.kc.s2{--kc:var(--u)}.kc.s3{--kc:var(--r)}.kc.s4{--kc:var(--e)}.kc.s5{--kc:var(--l);box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 16px rgba(255,212,61,.7),inset 0 0 16px rgba(255,255,255,.35)}
+.kc.no{--kc:#1b2a5a;border-color:rgba(255,255,255,.18);box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.ka{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}.ka svg{width:90%;height:100%;max-height:100px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.ka.q{font:400 40px 'Lilita One',sans-serif;color:rgba(255,255,255,.35)}
+.kn{font:400 13px/1.05 'Lilita One',sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.45);min-height:2.1em;display:flex;align-items:center;justify-content:center}
+.ks{color:#ffe03d;font-size:12px;letter-spacing:1px;text-shadow:0 1px 0 rgba(0,0,0,.5)}.kc.no .ks{opacity:.35}
+.kx{position:absolute;top:-7px;right:-7px;background:#ff4d6d;border-radius:10px;padding:1px 6px;font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.kc.new::after{content:'NEU';position:absolute;top:-9px;left:-7px;background:#ffe03d;color:#2a1a00;font:400 13px 'Lilita One',sans-serif;padding:1px 7px;border-radius:8px;box-shadow:0 2px 0 #a86a00}
+.kc.flip{animation:rv .6s cubic-bezier(.3,1.6,.6,1) both}.kc.flip:nth-child(2){animation-delay:.15s}.kc.flip:nth-child(3){animation-delay:.3s}.kc.flip:nth-child(4){animation-delay:.45s}
+.srow{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:12px;padding:8px;margin-bottom:8px;min-height:64px}
+.srow.cur{border-color:var(--y)}.srow.done{background:rgba(79,201,50,.18)}
+.srow svg{width:48px;height:48px}.srow .nm{font-family:'Lilita One';font-size:16px;line-height:1.1}.srow small{color:#d6e2ff}
+.bar{height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--y)}
+.rw{font-family:'Lilita One';font-size:15px;color:var(--y);white-space:nowrap;text-align:right}
+.row.cs{grid-template-columns:104px minmax(0,1fr);align-items:center}.cs .ci svg{width:104px;height:88px}.row .btn.cb{width:100%;margin-top:8px}.row .btn.cb[disabled]{opacity:.45}
+.albb{position:absolute;left:0;top:50%;margin-top:-24px;--e3:#7a0f45!important;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 55%),#d6267a!important;font-size:15px!important;padding:6px 8px!important}
+.albb svg{width:20px;height:20px;vertical-align:-4px;margin-right:3px}
 .skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0}
 .skc{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 6px 8px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
 .skc.sel{border-color:var(--y);box-shadow:0 0 14px rgba(255,224,61,.5),inset 0 -4px 0 rgba(0,0,0,.3)}
@@ -189,7 +208,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .btn.mult{--e3:#a34b00;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 55%),var(--l)}
 </style>
 <div class="ctrl">
-  <div class="dice" id="dice"><div class="dw"><div class="die" id="d1"></div></div><div class="dw"><div class="die" id="d2"></div></div><button class="btn shopb" id="bShop"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff"/><circle cx="8" cy="8" r="2" fill="#b047ff"/><circle cx="12" cy="12" r="2" fill="#ff4db8"/><circle cx="16" cy="16" r="2" fill="#259dff"/></svg>Shop</span></button></div>
+  <div class="dice" id="dice"><div class="dw"><div class="die" id="d1"></div></div><div class="dw"><div class="die" id="d2"></div></div><button class="btn albb" id="bAlb"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="12" height="16" rx="2" fill="#fff" transform="rotate(-14 9 12)"/><rect x="8" y="3" width="12" height="17" rx="2" fill="#ffe03d" stroke="#0a1640" stroke-width="1"/><path d="M14 7.5l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="#ff4d6d"/></svg>Album</span></button><button class="btn shopb" id="bShop"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff"/><circle cx="8" cy="8" r="2" fill="#b047ff"/><circle cx="12" cy="12" r="2" fill="#ff4db8"/><circle cx="16" cy="16" r="2" fill="#259dff"/></svg>Shop</span></button></div>
   <div class="side"><button class="btn mult" id="bMult"><span>× 1</span></button><button class="btn" id="bHelp"><span>Regeln</span></button></div>
   <button class="go" id="bRoll"><span class="h">WÜRFELN</span><small id="vCost">−1 Wurf</small></button>
   <div class="side"><button class="btn y" id="bBuild"><span>Bauen</span></button><button class="btn p" id="bLama"><span>Lamas</span></button></div>
@@ -270,14 +289,12 @@ function theme(L){const b=BIO[(L-1)%10],t=Math.floor((L-1)/10),dh=(t%2?1:-1)*Mat
 const LM=[["Aussichtsturm",110,140],["Pilzhaus",290,135],["Burg",200,215],["Leuchtturm",105,290],["Raketenrampe",295,290]];
 const BOTS=[["Rex","#ff5a5a"],["Nova","#b047ff"],["Kiwi","#4fc932"],["Bolt","#259dff"],["Mika","#ff9a1a"],["Zed","#2bc4a0"]];
 // Brettfelder: Typ, Name, Seltenheit/Basiswert
-const T=[["start","Absprung"],["loc","Pilzpark","c",20],["loot","Beutekiste"],["loc","Kaktus-Canyon","c",22],["raid","Höhlen-Raid"],["friend","Freunde-Angriff"],["loc","Rost-Raffinerie","c",25],["loc","Krach-Kreuzung","c",28],
-["storm","Sturmzone"],["loc","Glitzerbad","u",35],["atk","Angriff!"],["loc","Bummel-Boulevard","u",38],["friend","Freunde-Angriff"],["loot","Beutekiste"],["loc","Neon-Markt","u",40],["tax","Reparatur"],
-["shield","Schildlager"],["loc","Frost-Fabrik","r",55],["raid","Höhlen-Raid"],["loc","Donner-Docks","r",58],["friend","Freunde-Angriff"],["loc","Turbo-Tunnel","r",60],["atk","Angriff!"],["loc","Eisgrotte","e",85],
-["ship","Luftschiff"],["loc","Wolkenwerft","e",90],["loot","Beutekiste"],["friend","Freunde-Angriff"],["loc","Lava-Kessel","e",95],["raid","Höhlen-Raid"],["loc","Sturmspitze","l",130],["loc","Goldgipfel","l",150]];
+const T=[["start", "Absprung"], ["loc", "Pilzpark", "c", 20], ["loot", "Beutekiste"], ["loc", "Kaktus-Canyon", "c", 22], ["raid", "Höhlen-Raid"], ["friend", "Freunde-Angriff"], ["card", "Kartenkiste"], ["loc", "Rost-Raffinerie", "c", 25], ["loc", "Krach-Kreuzung", "c", 28], ["storm", "Sturmzone"], ["loc", "Glitzerbad", "u", 35], ["atk", "Angriff!"], ["loc", "Bummel-Boulevard", "u", 38], ["friend", "Freunde-Angriff"], ["card", "Kartenkiste"], ["loot", "Beutekiste"], ["loc", "Neon-Markt", "u", 40], ["tax", "Reparatur"], ["shield", "Schildlager"], ["loc", "Frost-Fabrik", "r", 55], ["raid", "Höhlen-Raid"], ["loc", "Donner-Docks", "r", 58], ["friend", "Freunde-Angriff"], ["card", "Kartenkiste"], ["loc", "Turbo-Tunnel", "r", 60], ["atk", "Angriff!"], ["loc", "Eisgrotte", "e", 85], ["ship", "Luftschiff"], ["loc", "Wolkenwerft", "e", 90], ["loot", "Beutekiste"], ["friend", "Freunde-Angriff"], ["card", "Kartenkiste"], ["loc", "Lava-Kessel", "e", 95], ["raid", "Höhlen-Raid"], ["loc", "Sturmspitze", "l", 130], ["loc", "Goldgipfel", "l", 150]];
 const N=T.length;
+const OLD32=["", "Pilzpark", "", "Kaktus-Canyon", "", "", "Rost-Raffinerie", "Krach-Kreuzung", "", "Glitzerbad", "", "Bummel-Boulevard", "", "", "Neon-Markt", "", "", "Frost-Fabrik", "", "Donner-Docks", "", "Turbo-Tunnel", "", "Eisgrotte", "", "Wolkenwerft", "", "", "Lava-Kessel", "", "Sturmspitze", "Goldgipfel"];
 const OLDN=["","Pilzpark","","Kaktus-Canyon","","Rost-Raffinerie","Krach-Kreuzung","","Glitzerbad","","Bummel-Boulevard","","Neon-Markt","","","Frost-Fabrik","","Donner-Docks","Turbo-Tunnel","","Eisgrotte","","Wolkenwerft","","Lava-Kessel","","Sturmspitze","Goldgipfel"];
-const CELL=i=>i<=8?[9,9-i]:i<=16?[9-(i-8),1]:i<=24?[1,1+(i-16)]:[1+(i-24),9];
-const LAMA=[["Baby-Lama",50,0,"#f3dcb8","#c9a77a",.62],["Flausch-Lama",120,5,"#ffffff","#cfd6e6",.74],["Abenteuer-Lama",250,10,"#c07e45","#8a5225",.86],["Kristall-Lama",500,20,"#a8ecff","#3fa9e0",.96],["Goldenes Lama",1000,50,"#ffd43d","#d18e00",1.05]];
+const CELL=i=>i<=9?[10,10-i]:i<=18?[10-(i-9),1]:i<=27?[1,1+(i-18)]:[1+(i-27),10];
+const LAMA=[["Baby-Lama",50,5,"#f3dcb8","#c9a77a",.62],["Flausch-Lama",120,10,"#ffffff","#cfd6e6",.74],["Abenteuer-Lama",250,15,"#c07e45","#8a5225",.86],["Kristall-Lama",500,20,"#a8ecff","#3fa9e0",.96],["Goldenes Lama",1000,25,"#ffd43d","#d18e00",1.05]];
 function lama(k){const [,,,c1,c2,f]=LAMA[k];const st='stroke="#0a1640" stroke-width="1.6" stroke-linejoin="round"';
  let s=`<ellipse cx="30" cy="57" rx="${20*f}" ry="3" fill="rgba(0,0,0,.3)"/><g transform="translate(30 56) scale(${f}) translate(-30 -56)" ${st}>`;
  if(k===4)s+=`<circle cx="30" cy="32" r="28" fill="rgba(255,220,80,.35)" stroke="none"/>`;
@@ -302,16 +319,17 @@ raid:'<path d="M4 20l7-7" stroke="#6b3a12" stroke-width="3" stroke-linecap="roun
 atk:'<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="#fff" stroke-width="2.5"/>',
 start:'<path d="M6 21V3" stroke="#2a1a00" stroke-width="2.5"/><path d="M7 4h13l-3 4 3 4H7z" fill="#e9512f"/>',
 ship:'<ellipse cx="12" cy="9" rx="10" ry="5" fill="#fff"/><path d="M2 9h20" stroke="#cfe" stroke-width="2"/><rect x="8" y="15" width="8" height="4" rx="1" fill="#fff"/><path d="M9 14v1M15 14v1" stroke="#fff" stroke-width="2"/>',
+card:'<rect x="3" y="4" width="12" height="16" rx="2" fill="#fff" transform="rotate(-14 9 12)"/><rect x="8" y="3" width="12" height="17" rx="2" fill="#ffe03d" stroke="#0a1640" stroke-width="1"/><path d="M14 7.5l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="#ff4d6d"/>',
 friend:'<circle cx="8" cy="8" r="4" fill="#fff"/><path d="M1 21c0-6 3-9 7-9s7 3 7 9z" fill="#fff"/><circle cx="17" cy="7" r="3.5" fill="#ffe03d"/><path d="M11 20c0-5 2.5-8 6-8s6 3 6 8z" fill="#ffe03d"/><path d="M18 1l2 3-2 1z" fill="#ff4d6d"/>',
 tax:'<path d="M14 3a5 5 0 00-4 7l-7 7 3 3 7-7a5 5 0 007-4l-3 1-2-2 1-3z" fill="#fff"/>'};
 const ic=(k,s='')=>`<svg viewBox="0 0 24 24" ${s}>${ICON[k]}</svg>`;
 
 try{if(localStorage.getItem('sturmwurf-lite'))document.documentElement.classList.add('lite')}catch(e){}
 let S, busy=false;
-const fresh=()=>({coins:400,rolls:30,shields:1,pos:0,level:1,builds:[0,0,0,0,0],mult:1,last:Date.now(),built:0,st:Array(32).fill(0),llamas:[0,0,0,0,0],skins:[0],skin:0,chars:[0],char:0});
+const fresh=()=>({coins:400,rolls:30,shields:1,pos:0,level:1,builds:[0,0,0,0,0],mult:1,last:Date.now(),built:0,st:Array(36).fill(0),cards:{},setsDone:[],llamas:[0,0,0,0,0],skins:[0],skin:0,chars:[0],char:0});
 function load(){try{const s=JSON.parse(localStorage.getItem('sturmwurf'));if(s&&s.builds)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 function save(){S.t=Date.now();try{localStorage.setItem('sturmwurf',JSON.stringify(S))}catch(e){}push();cloudSave()}
-S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(32).fill(0);if(S.st.length===28){const n=Array(32).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<32)S.st=Array(32).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=32)S.pos=0;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
+S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(N).fill(0);if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(!S.cards||typeof S.cards!=='object'||Array.isArray(S.cards))S.cards={};if(!Array.isArray(S.setsDone))S.setsDone=[];if(S.st.length===28){const n=Array(N).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<N)S.st=Array(N).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=N)S.pos=0;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
 
 const scale=()=>Math.pow(1.35,Math.min(S.level-1,20))*(1+Math.max(0,S.level-21)*.15);
 const val=(t,i)=>Math.round(t[3]*scale()*(1+(S.st[i]||0)*.75)/5)*5;
@@ -323,7 +341,7 @@ const isl=()=>{const t=theme(S.level);return [t.nm,t.g1,t.g2]};
 const board=$('board');
 T.forEach((t,i)=>{const d=document.createElement('div');const [r,c]=CELL(i);d.style.gridArea=`${r}/${c}`;d.id='t'+i;board.appendChild(d)});
 const CORNER={start:'LOS',storm:'STURM',shield:'SCHILD',ship:'WÜRFE'};
-function drawTiles(){const pw=$('pawn');if(pw&&pw.parentNode!==board)board.appendChild(pw);T.forEach((t,i)=>{const d=$('t'+i);d.className='t '+(t[0]==='loc'?t[2]:t[0])+(i%8===0?' k':'')+(i===S.pos?' cur':'');d.title=t[1];
+function drawTiles(){const pw=$('pawn');if(pw&&pw.parentNode!==board)board.appendChild(pw);T.forEach((t,i)=>{const d=$('t'+i);d.className='t '+(t[0]==='loc'?t[2]:t[0])+(i%9===0?' k':'')+(i===S.pos?' cur':'');d.title=t[1];
  d.innerHTML='<i class="sd"></i>'+(t[0]==='loc'?`<span class="lv">${[0,1,2,3,4].map(k=>`<i class="${k<(S.st[i]||0)?'on':''}"></i>`).join('')}</span>`:'')+ic(t[0])+(t[0]==='loc'?`<span>${fmt(val(t,i))}</span>`:CORNER[t[0]]?`<span>${CORNER[t[0]]}</span>`:'')});placePawn()}
 function wave(i){const t=$('t'+i),w=document.createElement('div');w.className='wave';w.style.left=t.offsetLeft+t.offsetWidth/2+'px';w.style.top=t.offsetTop+t.offsetHeight/2+'px';board.appendChild(w);setTimeout(()=>w.remove(),600)}
 
@@ -406,7 +424,7 @@ function decor(TH){let s='';const n=6+TH.tier*2,R=k=>{const v=Math.sin(k*91.7+TH
  if(TH.tier>=5)s+=`<path d="M200 128l5 10 11 1.5-8 7.5 2 11-10-5-10 5 2-11-8-7.5 11-1.5z" fill="#ffe03d" stroke="#fff" opacity=".9"/>`;
  return s}
 function fitProps(){const m=document.querySelector('.mid'),p=$('props');p.style.left=m.offsetLeft+'px';p.style.top=m.offsetTop+'px';p.style.width=m.offsetWidth+'px';p.style.height=m.offsetHeight+'px'}
-function placePawn(){document.querySelectorAll('.t.cur').forEach(x=>x.classList.remove('cur'));const t=$('t'+S.pos);t.classList.add('cur');const p=$('pawn');p.classList.toggle('fl',S.pos>=1&&S.pos<=8);if(p.parentNode!==t)t.appendChild(p)}
+function placePawn(){document.querySelectorAll('.t.cur').forEach(x=>x.classList.remove('cur'));const t=$('t'+S.pos);t.classList.add('cur');const p=$('pawn');p.classList.toggle('fl',S.pos>=1&&S.pos<=9);if(p.parentNode!==t)t.appendChild(p)}
 const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},ROT={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 for(const el of [$('d1'),$('d2')]){el.innerHTML=[1,2,3,4,5,6].map(n=>`<div class="f f${n}">${[...Array(9)].map((_,k)=>`<i class="${PIP[n].includes(k)?'on':''}"></i>`).join('')}</div>`).join('');el.dataset.sp=0}
 function setDie(el,n,spin){const sp=(+el.dataset.sp)+(spin?2:0);el.dataset.sp=sp;const [x,y]=ROT[n];el.style.transform=`rotateX(${sp*360+x-20}deg) rotateY(${sp*360+y+25}deg)`}
@@ -440,6 +458,7 @@ async function land(){
  else if(t[0]==='raid') await raid();
  else if(t[0]==='atk') await attack();
  else if(t[0]==='friend') await friendAttack();
+ else if(t[0]==='card') await openChest();
  hud();
 }
 async function loot(){
@@ -520,8 +539,9 @@ function help(){sheet(`<h2 class="h">So spielst du</h2><p><b>Würfeln</b> bewegt
 <p>${ic('loc','width="18" height="18" style="vertical-align:-3px"')} Orte zahlen Münzen – je seltener die Farbe, desto mehr. ${ic('loot','width="18" height="18" style="vertical-align:-3px"')} Beutekiste: Zufallsbeute. ${ic('raid','width="18" height="18" style="vertical-align:-3px"')} Höhlen-Raid und ${ic('atk','width="18" height="18" style="vertical-align:-3px"')} Angriff sind Minispiele.</p>
 <p>${ic('storm','width="18" height="18" style="vertical-align:-3px"')} Die Sturmzone kostet 10 % deiner Münzen, außer ein Schild blockt. Gegner greifen dich manchmal auch an. Bei einem Pasch ist der Wurf gratis.</p>
 <p>${ic('friend','width="18" height="18" style="vertical-align:-3px"')} <b>Freunde-Angriff:</b> Auf den 4 Freunde-Feldern greifst du echte Mitspieler an: Du wählst selbst, welches Gebäude du triffst – es verliert einen Stern, und du klaust Münzen – außer sie haben ein Schild. Sie können sich auch an dir rächen! Teile das Spiel, damit deine Freunde mitspielen.</p>
+<p><b>Karten-Album:</b> Auf den pinken Kartenkisten-Feldern bekommst du je 3 Sammelkarten. Doppelte Karten tauschst du im Kisten-Shop beim Album gegen Stein-Kiste (100), Eisen-Kiste (300) oder Diamant-Kiste (500). Jedes Level hat ein eigenes Set mit 9 Karten von ★ bis ★★★★★. Ein volles Set bringt Würfe: Set 1 gibt 100, danach jedes Set 50 mehr, ab Level 15 je 100 mehr und ab Level 30 je 150 mehr.</p>
 <p><b>Shop:</b> Neben den Würfeln kaufst du neue Würfel-Designs (mit Würfen, ab 50) und neue Spielfiguren (mit Münzen, ab 50K).</p>
-<p><b>Straßen ausbauen:</b> Nur wenn du auf einer Straße landest, kannst du sie um eine Stufe aufwerten (bis Stufe 5). Sie zahlt dann mehr, und für jedes Upgrade bekommst du ein geheimes Lama – je höher die Stufe, desto seltener. Auf Stufe 5 wartet das seltenste. Bei jedem Level-Aufstieg werden alle Straßen wieder auf Stufe 0 zurückgesetzt (deine Lamas behältst du). Jedes Lama bringt Münzen und ab Stufe 2 auch Würfe.</p>
+<p><b>Straßen ausbauen:</b> Nur wenn du auf einer Straße landest, kannst du sie um eine Stufe aufwerten (bis Stufe 5). Sie zahlt dann mehr, und für jedes Upgrade bekommst du ein geheimes Lama – je höher die Stufe, desto seltener. Auf Stufe 5 wartet das seltenste. Bei jedem Level-Aufstieg werden alle Straßen wieder auf Stufe 0 zurückgesetzt (deine Lamas behältst du). Jedes Lama bringt Münzen und Würfe: Stufe 1 gibt 5 Würfe, Stufe 2 10, Stufe 3 15, Stufe 4 20 und Stufe 5 25.</p>
 <p>Mit Münzen baust du Wahrzeichen. Sind alle fünf fertig, geht's zur nächsten Insel – bis Level 100, und jede Insel hat ein eigenes Design. Alle 30 Minuten bekommst du 30 neue Würfe, bis zum Maximum: 500 Würfe auf Level 1, und mit jedem Level-Aufstieg 200 mehr (jetzt ${cap()}).</p><button class="btn y" data-x><span>Verstanden</span></button><button class="btn p" data-n><span>Neues Spiel</span></button><button class="btn" data-lite><span>Energiesparmodus: ${document.documentElement.classList.contains('lite')?'an':'aus'}</span></button><button class="btn" data-a><span>Admin</span></button>${window.STANDALONE?'<button class="btn" data-o><span>Abmelden</span></button>':''}`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-lite]').onclick=e=>{const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('sturmwurf-lite',on?'1':'')}catch(_){}e.currentTarget.firstChild.textContent='Energiesparmodus: '+(on?'an':'aus')};const lo=el.querySelector('[data-o]');if(lo)lo.onclick=()=>{if(window.googleLogout)window.googleLogout()};el.querySelector('[data-a]').onclick=()=>{c();setTimeout(admin,200)};el.querySelector('[data-n]').onclick=()=>{c();setTimeout(resetAsk,200)}})}
 async function street(i){
  const t=T[i];
@@ -593,6 +613,51 @@ function skinShop(tab){if(tab)shopTab=tab;
   el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b,p=SKINS[k][1];if(S.rolls<p)return;S.rolls-=p;S.skins.push(k);S.skin=k;applySkin();hud();toast(SKINS[k][0]+' gekauft und ausgewählt!');setDie($('d1'),1+Math.floor(Math.random()*6),true);setDie($('d2'),1+Math.floor(Math.random()*6),true);draw()});
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{S.char=+b.dataset.cs;applyChar();hud();draw()});
   el.querySelectorAll('[data-cb]').forEach(b=>b.onclick=()=>{const k=+b.dataset.cb,p=CHARS[k][1];if(S.coins<p)return;S.coins-=p;S.chars.push(k);S.char=k;applyChar();hud();toast(CHARS[k][0]+' freigeschaltet!');const pw=$('pawn');pw.classList.remove('jump');void pw.offsetWidth;pw.classList.add('jump');draw()})};draw()});
+}
+// ---------- Karten-Album: ein Set mit 9 Karten pro Level
+const CSTAR=[1,1,1,2,2,3,3,4,5];
+const TREEN={mush:'Riesenpilz',neon:'Neon-Baum',snowpine:'Schneetanne',lavarock:'Lavafels',cloud:'Wolkenbaum',crystal:'Kristallblüte',palm:'Dschungelpalme',cactus:'Wüstenkaktus',sakura:'Kirschbaum',star:'Sternenlaterne',palmx:'Palme'};
+const setReward=L=>L<=15?100+50*(L-1):L<=30?800+100*(L-15):2300+150*(L-30);
+const cardsOf=L=>{const k=String(L);if(!Array.isArray(S.cards[k])||S.cards[k].length!==9)S.cards[k]=Array(9).fill(0);return S.cards[k]};
+const haveN=L=>{const a=S.cards[String(L)];return Array.isArray(a)?a.filter(x=>x>0).length:0};
+function cardInfo(L,k){const TH=theme(L);let nm,art;
+ if(k===0){nm=TREEN[TH.tr]||'Insel-Baum';art=`<svg viewBox="-30 -54 60 58">${tree(TH,1)}</svg>`}
+ else if(k<=5){const i=k-1,l=LM[i];nm=lmName(i,L);art=`<svg viewBox="${l[1]-46} ${l[2]-122} 92 126">${lmSVG(i,4,l[1],l[2],false,1,L)}</svg>`}
+ else if(k===6){nm='Insel-Lama';art=lamaSvg((L-1)%5)}
+ else if(k===7){nm=CHARS[(L-1)%8][0];art=heroSVG((L-1)%8)}
+ else{nm='Wappen';art=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${TH.sea[1]}" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="56" rx="34" ry="26" fill="${TH.sa}"/><ellipse cx="50" cy="53" rx="28" ry="20" fill="${TH.g1}"/><path d="M50 14l5 10 11 1.6-8 7.8 2 11-10-5.2-10 5.2 2-11-8-7.8 11-1.6z" fill="#ffe03d" stroke="#fff" stroke-width="2"/><text x="50" y="68" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="24" fill="#fff" stroke="#0a1640" stroke-width="3" paint-order="stroke">${L}</text></svg>`}
+ return {nm,art,st:CSTAR[k]}}
+function cardHTML(L,k,cls){const a=cardsOf(L),c=a[k],I=cardInfo(L,k),own=c>0;return `<div class="kc s${I.st} ${own?'':'no'} ${cls||''}">${own?`<div class="ka">${I.art}</div>`:'<div class="ka q">?</div>'}<div class="kn">${own?I.nm:'???'}</div><div class="ks">${'★'.repeat(I.st)}</div>${c>1?`<b class="kx">×${c}</b>`:''}</div>`}
+function drawCard(minSt){let L=S.level;const old=[];for(let l=1;l<S.level;l++)if(!S.setsDone.includes(l))old.push(l);if(old.length&&Math.random()<.3)L=old[Math.floor(Math.random()*old.length)];
+ const r=Math.random()*100;let st=r<40?1:r<68?2:r<86?3:r<96?4:5;if(minSt&&st<minSt)st=minSt;const ks=CSTAR.map((x,i)=>x===st?i:-1).filter(i=>i>=0);return {L,k:ks[Math.floor(Math.random()*ks.length)]}}
+async function openChest(n,title,minSt){n=n||3;title=title||'Kartenkiste!';
+ const got=[];
+ for(let i=0;i<n;i++){const d=drawCard(i===0?minSt:0),a=cardsOf(d.L);d.isNew=a[d.k]===0;a[d.k]++;got.push(d)}
+ const done=[];[...new Set(got.map(g=>g.L))].forEach(L=>{if(haveN(L)===9&&!S.setsDone.includes(L)){S.setsDone.push(L);S.rolls+=setReward(L);done.push(L)}});
+ hud();
+ await sheet(`<div style="text-align:center">${chestSVG(title)}</div><h2 class="h" style="text-align:center">${title}</h2><p style="text-align:center">${n} Karten${minSt?' · mindestens eine mit '+'★'.repeat(minSt):''}</p><div class="kg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${got.map(g=>cardHTML(g.L,g.k,'flip'+(g.isNew?' new':''))).join('')}</div>${got.some(g=>g.L!==S.level)?'<p style="text-align:center"><small>Karten aus älteren Sets helfen dir, offene Sets noch abzuschließen.</small></p>':''}<button class="btn y" data-x><span>Einsammeln</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c);
+ for(const L of done){await sheet(`<h2 class="h" style="text-align:center">Set ${L} komplett!</h2><p style="text-align:center">${theme(L).nm}: alle 9 Karten gesammelt.</p><div class="rv" style="--rc:var(--l);width:150px;height:150px">${cardInfo(L,8).art}</div><div class="big">+${fmt(setReward(L))} Würfe</div><button class="btn y" data-x><span>Wahnsinn!</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c)}
+}
+const dupTotal=()=>Object.values(S.cards).reduce((a,arr)=>a+(Array.isArray(arr)?arr.reduce((b,c)=>b+Math.max(0,(+c||0)-1),0):0),0);
+function spendDup(n){const items=[];Object.keys(S.cards).forEach(L=>S.cards[L].forEach((c,k)=>{if(c>1)items.push([CSTAR[k],L,k])}));items.sort((a,b)=>a[0]-b[0]);
+ for(const [,L,k] of items){while(n>0&&S.cards[L][k]>1){S.cards[L][k]--;n--}if(!n)break}}
+const CHESTS=[["Stein-Kiste",100,4,3,"#9aa0a8","#5b6068"],["Eisen-Kiste",300,6,4,"#c9d6e3","#61758c"],["Diamant-Kiste",500,9,5,"#8ff7ff","#1a8fc9"]];
+function chestSVG(name){const c=CHESTS.find(x=>x[0]===name)||["",0,0,0,"#ffd23d","#c98a00"],a=c[4],b=c[5],dia=name==='Diamant-Kiste',iron=name==='Eisen-Kiste';
+ return `<svg viewBox="0 0 120 100" width="120" height="100"><ellipse cx="60" cy="94" rx="44" ry="5" fill="rgba(0,0,0,.3)"/><g stroke="#0a1640" stroke-width="2.5" stroke-linejoin="round"><rect x="14" y="44" width="92" height="46" rx="6" fill="${b}"/><rect x="14" y="44" width="92" height="12" fill="${a}"/><path d="M14 46q46-46 92 0z" fill="${a}"/><path d="M22 40q38-30 76 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><rect x="50" y="48" width="20" height="24" rx="4" fill="${dia?'#fff':'#ffe03d'}"/>${dia?'<path d="M60 52l7 8-7 9-7-9z" fill="#5fffe0"/>':'<circle cx="60" cy="60" r="4" fill="#0a1640"/>'}${iron?[22,38,82,98].map(x=>`<circle cx="${x}" cy="70" r="3" fill="#e6ecf7"/>`).join(''):''}</g>${dia?'<path d="M20 20l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM100 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>':''}</svg>`}
+function chestShop(){
+ sheet('',(el,c)=>{const draw=()=>{const d=dupTotal();
+  el.innerHTML=`<h2 class="h">Kisten-Shop</h2><p>Tausche doppelte Karten gegen Kisten. Du hast <b style="color:var(--y)">${d}</b> doppelte Karten.</p>`+CHESTS.map(([nm,p,n,ms],i)=>`<div class="row cs"><div class="ci">${chestSVG(nm)}</div><div><div class="nm">${nm}</div><small style="color:#d6e2ff;display:block">${n} Karten · mindestens 1× ${'★'.repeat(ms)}</small><button class="btn y cb" data-c="${i}" ${d<p?'disabled':''}><span>${p} Doppelte</span></button></div></div>`).join('')+`<button class="btn" data-al><span>Zum Album</span></button><button class="btn" data-x><span>Schließen</span></button>`;
+  el.querySelector('[data-x]').onclick=c;el.querySelector('[data-al]').onclick=()=>{c();setTimeout(()=>album(),200)};
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const [nm,p,n,ms]=CHESTS[+b.dataset.c];if(dupTotal()<p)return;spendDup(p);hud();c();await wait(200);busy=true;await openChest(n,nm,ms);busy=false;hud();setTimeout(chestShop,150)})};draw()});
+}
+function album(openL){
+ sheet('',(el,c)=>{const list=()=>{const tot=S.setsDone.length;
+  el.innerHTML=`<h2 class="h">Karten-Album</h2><p>Jedes Level hat ein Set mit 9 Karten. Karten gibt es auf den pinken Kartenkisten-Feldern. Ein volles Set bringt Würfe. ${tot} von ${S.level} Sets fertig.</p><button class="btn y" data-shop style="margin:0 0 10px"><span>Kisten-Shop · ${dupTotal()} Doppelte</span></button>`+
+  [...Array(S.level)].map((_,i)=>S.level-i).map(L=>{const h=haveN(L),dn=S.setsDone.includes(L);return `<button class="srow ${L===S.level?'cur':''} ${dn?'done':''}" data-set="${L}">${cardInfo(L,8).art}<span><span class="nm">Set ${L} · ${theme(L).nm}</span><div class="bar"><i style="width:${h/9*100}%"></i></div><small>${h}/9 Karten</small></span><span class="rw">${dn?'Fertig ✓':'+'+fmt(setReward(L))}<br><small>Würfe</small></span></button>`}).join('')+`<button class="btn" data-x><span>Zurück</span></button>`;
+  el.querySelector('[data-x]').onclick=c;el.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>detail(+b.dataset.set));el.querySelector('[data-shop]').onclick=()=>{c();setTimeout(chestShop,200)};el.scrollTop=0};
+ const detail=L=>{const dn=S.setsDone.includes(L);el.innerHTML=`<h2 class="h">Set ${L}</h2><p>${theme(L).nm} · ${haveN(L)}/9 Karten · Belohnung: <b style="color:var(--y)">${fmt(setReward(L))} Würfe</b>${dn?' (eingesammelt)':''}</p><div class="kg">${[...Array(9).keys()].map(k=>cardHTML(L,k)).join('')}</div><button class="btn y" data-shop><span>Kisten-Shop · ${dupTotal()} Doppelte</span></button><button class="btn" data-b><span>Alle Sets</span></button><button class="btn" data-x><span>Schließen</span></button>`;
+  el.querySelector('[data-x]').onclick=c;el.querySelector('[data-b]').onclick=list;el.querySelector('[data-shop]').onclick=()=>{c();setTimeout(chestShop,200)};el.scrollTop=0};
+ openL?detail(openL):list()});
 }
 // ---------- Anmeldung + Cloud-Spielstand (Claude-Konto)
 let cloudReady=false,ct=0,splashDone=false;
@@ -671,6 +736,7 @@ function adminPanel(){
   el.querySelector('#cf').onsubmit=e=>{e.preventDefault();const n=Math.floor(+el.querySelector('#cn').value);if(n>0&&n<=1e6)give(n);else toast('Bitte 1 bis 1.000.000 eingeben')};
   el.querySelector('[data-x]').onclick=c;el.querySelector('[data-l]').onclick=()=>{adminOk=false;c()}};draw()});
 }
+$('bAlb').onclick=()=>{if(!busy)album(S.level)};
 $('bShop').onclick=()=>{if(!busy)skinShop()};applySkin();applyChar();
 $('ov').onclick=e=>{if(e.target===$('ov')&&closeCb&&!busy)closeCb()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('ov').classList.contains('on')){e.preventDefault();roll()}});
