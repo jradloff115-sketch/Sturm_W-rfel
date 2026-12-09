@@ -42,8 +42,9 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .chip b{font-family:'Lilita One';font-weight:400;font-size:18px;white-space:nowrap}
 .chip svg{width:22px;height:22px;flex:none}
 .frc{flex:none;color:#fff;cursor:pointer;font:inherit}.frc b{font-size:16px!important}
-.mycode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:linear-gradient(135deg,rgba(255,224,61,.2),rgba(255,255,255,.06));border:2px solid var(--y);border-radius:14px;padding:10px 12px;margin-bottom:10px}.mycode small{grid-column:1/-1;color:#d6e2ff}.mycode b{font-size:34px;letter-spacing:3px;color:var(--y)}.sheet .mycode .btn{margin:0;width:auto}
+.mycode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:linear-gradient(135deg,rgba(255,224,61,.2),rgba(255,255,255,.06));border:2px solid var(--y);border-radius:14px;padding:10px 12px;margin-bottom:10px}.mycode small{grid-column:1/-1;color:#d6e2ff}.mycode b{font:900 32px/1.1 Nunito,system-ui,sans-serif;letter-spacing:4px;color:var(--y)}.sheet .mycode .btn{margin:0;width:auto}
 .addf{display:flex;gap:8px}.sheet .addf .btn{margin:0;width:auto;flex:none}.addf .inp{flex:1;min-width:0}.addf .inp{text-transform:uppercase}.addf .inp::placeholder{text-transform:none}
+.fstat{font-size:13px!important;margin:2px 0 6px!important;color:#d6e2ff!important}.fstat.ok{color:#9cf06e!important}.fstat.bad{color:#ff9bb0!important}
 .fmsg{min-height:1.2em;margin:6px 0 4px!important}.fmsg.ok{color:#9cf06e!important}.fmsg.err{color:#ff9bb0!important}
 .frow{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:8px;margin-bottom:8px}.frow .av{width:48px;height:48px}
 .dot{width:12px;height:12px;border-radius:50%;background:#59657a}.dot.on{background:#4fc932;box-shadow:0 0 6px #4fc932}
@@ -576,7 +577,7 @@ function help(){sheet(`<h2 class="h">So spielst du</h2><p><b>Würfeln</b> bewegt
 <p><b>Karten-Album:</b> Auf den pinken Kartenkisten-Feldern bekommst du je 3 Sammelkarten. Doppelte Karten tauschst du im Kisten-Shop beim Album gegen Stein-Kiste (100), Eisen-Kiste (300) oder Diamant-Kiste (500). Jedes Level hat ein eigenes Set mit 9 Karten von ★ bis ★★★★★. Ein volles Set bringt Würfe: Set 1 gibt 100, danach jedes Set 50 mehr, ab Level 15 je 100 mehr und ab Level 30 je 150 mehr.</p>
 <p><b>Shop:</b> Neben den Würfeln kaufst du neue Würfel-Designs (mit Würfen, ab 50) und neue Spielfiguren (mit Münzen, ab 50K).</p>
 <p><b>Straßen ausbauen:</b> Nur wenn du auf einer Straße landest, kannst du sie um eine Stufe aufwerten (bis Stufe 5). Sie zahlt dann mehr, und für jedes Upgrade bekommst du ein geheimes Lama – je höher die Stufe, desto seltener. Auf Stufe 5 wartet das seltenste. Bei jedem Level-Aufstieg werden alle Straßen wieder auf Stufe 0 zurückgesetzt (deine Lamas behältst du). Jedes Lama bringt Münzen und Würfe: Stufe 1 gibt 5 Würfe, Stufe 2 10, Stufe 3 15, Stufe 4 20 und Stufe 5 25.</p>
-<p><b>Freunde:</b> Nach der Anmeldung bekommst du einen Spieler-Code. Über den Freunde-Button oben gibst du Codes von Freunden ein. Wer dich hinzufügt, landet auch in deiner Liste. Auf den Freunde-Feldern greifst du deine Freunde an.</p>
+<p><b>Freunde:</b> Nach der Anmeldung bekommst du einen Spieler-Code. Am einfachsten schickst du Freunden den Einladungslink: Wer ihn öffnet und sich anmeldet, ist sofort mit dir befreundet. Über den Freunde-Button oben gibst du Codes von Freunden ein. Wer dich hinzufügt, landet auch in deiner Liste. Auf den Freunde-Feldern greifst du deine Freunde an.</p>
 <p><b>Auto-Würfeln:</b> Halte den Würfeln-Button lange gedrückt, dann würfelt das Spiel von selbst und wählt bei Minispielen zufällig. Einmal tippen stoppt es. Nach 10 Minuten ohne Aktivität wirst du automatisch abgemeldet.</p>
 <p>Mit Münzen baust du Wahrzeichen. Sind alle fünf fertig, geht's zur nächsten Insel – bis Level 100, und jede Insel hat ein eigenes Design. Alle 30 Minuten Spielzeit bekommst du 30 neue Würfe (nur solange das Spiel offen und online ist), bis zum Maximum: 500 Würfe auf Level 1, und mit jedem Level-Aufstieg 200 mehr (jetzt ${cap()}).</p><button class="btn y" data-x><span>Verstanden</span></button><button class="btn p" data-n><span>Neues Spiel</span></button><button class="btn" data-lite><span>Energiesparmodus: ${document.documentElement.classList.contains('lite')?'an':'aus'}</span></button><button class="btn" data-a><span>Admin</span></button>${window.STANDALONE?'<button class="btn" data-o><span>Abmelden</span></button>':''}`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-lite]').onclick=e=>{const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('sturmwurf-lite',on?'1':'')}catch(_){}e.currentTarget.firstChild.textContent='Energiesparmodus: '+(on?'an':'aus')};const lo=el.querySelector('[data-o]');if(lo)lo.onclick=()=>{if(window.googleLogout)window.googleLogout()};el.querySelector('[data-a]').onclick=()=>{c();setTimeout(admin,200)};el.querySelector('[data-n]').onclick=()=>{c();setTimeout(resetAsk,200)}})}
 async function street(i){
@@ -722,7 +723,7 @@ function album(openL){
 }
 // ---------- Anmeldung + Cloud-Spielstand (Claude-Konto)
 let cloudReady=false,ct=0,splashDone=false;
-function cloudSave(){if(!DB||!ME||!cloudReady)return;clearTimeout(ct);ct=setTimeout(()=>{DB.collection('data/users/'+ME).doc('save').set({t:S.t||Date.now(),s:JSON.stringify(S)}).catch(()=>{})},2500)}
+function cloudSave(){if(!DB||!ME||!cloudReady)return;clearTimeout(ct);ct=setTimeout(()=>{DB.collection('data/users/'+ME).doc('save').set({t:S.t||Date.now(),s:JSON.stringify(S)}).catch(dbFail)},2500)}
 function refreshAll(){applySkin();applyChar();drawIsland();drawTiles();hud();placePawn()}
 function loginOk(name,loaded){if(splashDone)return;$('spHero').innerHTML=heroSVG(S.char);$('spSt').textContent='Angemeldet als '+(name||'Spieler');$('spInfo').textContent=loaded?'Dein Spielstand wurde aus deinem Konto geladen (Insel '+S.level+'). Er wird automatisch gespeichert – auf jedem Gerät.':'Dein Spielstand wird automatisch in deinem Konto gespeichert – auf jedem Gerät.';$('spGo').firstChild.textContent='Spielen';$('spGo').hidden=false;$('splash').classList.add('ok')}
 function loginOff(msg){if(splashDone||cloudReady)return;if(window.STANDALONE){$('spSt').textContent='Bitte anmelden';$('spInfo').textContent=msg||'Melde dich mit deinem Google-Konto an. Dein Spielstand wird dann sicher gespeichert – auf jedem Gerät.';$('spGo').firstChild.textContent='Mit Google anmelden';$('spGo').hidden=false;return}$('spSt').textContent='Nicht angemeldet';$('spInfo').textContent='Öffne das Spiel über deinen Claude-Link und melde dich bei Claude an, damit dein Spielstand in deinem Konto gespeichert bleibt. Ohne Anmeldung wird er nur auf diesem Gerät gespeichert.';$('spGo').firstChild.textContent='Ohne Anmeldung spielen';$('spGo').hidden=false}
@@ -731,7 +732,7 @@ if(!window.STANDALONE)setTimeout(loginOff,10000);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(v,max=1e15)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};
 let DB=null,ME=null,UP=null,FR={},ATK=[],pt=0,lastPush='';
-function push(now){if(!DB||!ME)return;clearTimeout(pt);pt=setTimeout(()=>{const d={coins:S.coins,shields:S.shields,...(window.__pname?{name:String(window.__pname).slice(0,40)}:{}),level:S.level,builds:S.builds,lastHit:S.lastHit||0,at:Date.now(),...(S.code?{code:S.code}:{}),fr:S.friends.slice(0,100)};const k=JSON.stringify([d.coins,d.shields,d.level,d.builds,d.lastHit,d.code,d.fr]);if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).catch(()=>{lastPush=''})},now?0:3000)}
+function push(now){if(!DB||!ME)return;clearTimeout(pt);pt=setTimeout(()=>{const d={coins:S.coins,shields:S.shields,...(window.__pname?{name:String(window.__pname).slice(0,40)}:{}),level:S.level,builds:S.builds,lastHit:S.lastHit||0,at:Date.now(),...(S.code?{code:S.code}:{}),fr:S.friends.slice(0,100)};const k=JSON.stringify([d.coins,d.shields,d.level,d.builds,d.lastHit,d.code,d.fr]);if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).then(()=>{pushOk=true;dbErr=''}).catch(e=>{lastPush='';dbFail(e)})},now?0:3000)}
 async function names(ids){const out={};try{const ps=UP?await UP.profiles(ids):{};ids.forEach(id=>out[id]=(ps&&ps[id]&&ps[id].name)||'Spieler')}catch(e){ids.forEach(id=>out[id]='Spieler')}return out}
 async function applyHits(hits){
  hits.sort((a,b)=>a.at-b.at);let lost=0,bl=0;
@@ -744,32 +745,44 @@ async function applyHits(hits){
 }
 async function connect(){try{if(!window.claude||!window.claude.use)return loginOff();const db=await window.claude.use("db"),u=await window.claude.use("user");if(!db||!u)return loginOff();const id=await u.id();if(!id)return loginOff();
  DB=db;UP=u;ME=id;
- let loaded=false;try{const cs=await db.collection('data/users/'+id).doc('save').get();if(cs&&cs.exists){const d=cs.data();if(num(d.t)>localT0&&typeof d.s==='string'){const o=JSON.parse(d.s);if(o&&typeof o==='object'&&Array.isArray(o.builds)){S=Object.assign(fresh(),o);sanitize();loaded=true;refreshAll()}}}}catch(e){}
- cloudReady=true;
+ let loaded=false;try{const cs=await db.collection('data/users/'+id).doc('save').get();if(cs&&cs.exists){const d=cs.data();if((num(d.t)>localT0||(S.uid&&S.uid!==id))&&typeof d.s==='string'){const o=JSON.parse(d.s);if(o&&typeof o==='object'&&Array.isArray(o.builds)){S=Object.assign(fresh(),o);sanitize();loaded=true;refreshAll()}}}}catch(e){}
+ if(!loaded&&S.uid&&S.uid!==id){S=fresh();sanitize();refreshAll()}
+ S.uid=id;cloudReady=true;
  const nm0=await names([id]);loginOk(nm0[id],loaded);
- const mine=await db.doc('players/'+id).get().catch(()=>null);if(mine&&mine.exists){const d=mine.data();if(num(d.lastHit)>(S.lastHit||0))S.lastHit=num(d.lastHit)}
+ const mine=await db.doc('players/'+id).get().catch(()=>null);let mineCode='';if(mine&&mine.exists){const d=mine.data();if(num(d.lastHit)>(S.lastHit||0))S.lastHit=num(d.lastHit);if(typeof d.code==='string')mineCode=d.code}
  if(!S.lastHit)S.lastHit=Date.now();
  const ma=await db.doc('atk/'+id).get().catch(()=>null);ATK=ma&&ma.exists&&Array.isArray(ma.data().list)?ma.data().list.slice(-30):[];
- db.collection('players').onSnapshot(sn=>{const f={};sn.docs.forEach(d=>{if(d.id!==ME)f[d.id]=d.data()});FR=f;friendSync()},()=>{});
- db.collection('atk').onSnapshot(sn=>{const hits=[];sn.docs.forEach(d=>{if(d.id===ME)return;const a=d.data().list;if(Array.isArray(a))a.forEach(x=>{if(x&&x.to===ME&&num(x.at)>(S.lastHit||0))hits.push({amt:num(x.amt),blocked:!!x.blocked,b:Number.isInteger(x.b)?x.b:-1,at:num(x.at),from:d.id})})});if(hits.length)applyHits(hits)},()=>{});
- save();push(true);
+ db.collection('players').onSnapshot(sn=>{const f={};sn.docs.forEach(d=>{if(d.id!==ME)f[d.id]=d.data()});FR=f;frLoaded=true;friendSync()},dbFail);
+ db.collection('atk').onSnapshot(sn=>{const hits=[];sn.docs.forEach(d=>{if(d.id===ME)return;const a=d.data().list;if(Array.isArray(a))a.forEach(x=>{if(x&&x.to===ME&&num(x.at)>(S.lastHit||0))hits.push({amt:num(x.amt),blocked:!!x.blocked,b:Number.isInteger(x.b)?x.b:-1,at:num(x.at),from:d.id})})});if(hits.length)applyHits(hits)},dbFail);
+ await ensureCode(mineCode);save();push(true);handleInvite();
 }catch(e){loginOff()}}
 window.__connect=connect;window.__loginOff=loginOff;if(!window.STANDALONE)connect();
+// ---------- Fehler der Online-Datenbank sichtbar machen
+let dbErr='',pushOk=false,frLoaded=false;
+function dbFail(e){const c=(e&&(e.code||e.message))||'unbekannt';console.error('Datenbank:',e);if(dbErr===c)return;dbErr=c;toast(c==='permission-denied'?'Online-Speichern blockiert: Firestore-Regeln prüfen':'Online-Speichern fehlgeschlagen ('+c+')')}
 // ---------- Freundesliste mit Spieler-Codes
-const CODEABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const CODEABC='ACDEFHJKMNPRTVWXY3479';
+const CONF={'0':'O','1':'I','L':'I','2':'Z','5':'S','6':'G','8':'B','U':'V','Q':'O'};
+const normCode=c=>String(c||'').split('').map(ch=>CONF[ch]||ch).join('');
+const newCode=()=>[...Array(6)].map(()=>CODEABC[Math.floor(Math.random()*CODEABC.length)]).join('');
 const fmtCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'…';
 const cleanCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 let syncedOnce=false;
+async function ensureCode(mineCode){if(S.code)return;if(mineCode){S.code=cleanCode(mineCode);save();push(true);return}
+ for(let i=0;i<6;i++){const c=newCode();let taken=Object.values(FR).some(d=>d&&d.code===c);if(!taken){try{const q=await DB.collection('players').where('code','==',c).limit(1).get();taken=!!(q&&q.docs&&q.docs.length)}catch(e){}}if(!taken){S.code=c;break}}
+ if(!S.code)S.code=newCode();save();push(true);updFriendBtn()}
+async function handleInvite(){const m=String(location.hash||'').match(/^#f-([A-Za-z0-9]{6})$/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(_){}}
+ const err=await addFriend(m[1]);toast(err&&err!=='Ist schon in deiner Freundesliste.'?'Einladung: '+err:'Freund aus der Einladung hinzugefügt!')}
+function inviteURL(){return window.STANDALONE&&S.code?location.origin+location.pathname+'#f-'+S.code:''}
 function friendSync(){if(!ME)return;
- if(!S.code){const used=new Set(Object.values(FR).map(d=>d&&d.code));let c;do{c=[...Array(6)].map(()=>CODEABC[Math.floor(Math.random()*CODEABC.length)]).join('')}while(used.has(c));S.code=c;save();push(true);updFriendBtn()}
  const added=[];Object.entries(FR).forEach(([id,d])=>{if(d&&Array.isArray(d.fr)&&d.fr.includes(ME)&&!S.friends.includes(id)&&!S.unfr.includes(id)&&S.friends.length<100){S.friends.push(id);added.push(id)}});
  if(added.length){save();push(true);names(added).then(nm=>toast(added.map(i=>nm[i]).join(', ')+(added.length>1?' haben':' hat')+' dich als Freund hinzugefügt'))}
  syncedOnce=true;updFriendBtn()}
 function updFriendBtn(){const b=$('vFr');if(b)b.textContent=S.friends.length}
-async function addFriend(raw){const c=cleanCode(raw);if(c.length!==6)return 'Ein Spieler-Code hat 6 Zeichen.';if(c===S.code)return 'Das ist dein eigener Code.';
- let hit=Object.entries(FR).find(([,d])=>d&&d.code===c);
- if(!hit){try{const q=await DB.collection('players').where('code','==',c).limit(1).get();if(q&&q.docs&&q.docs[0]&&q.docs[0].id!==ME)hit=[q.docs[0].id,q.docs[0].data()]}catch(e){}}
- if(!hit)return 'Kein Spieler mit diesem Code gefunden.';const id=hit[0];if(S.friends.includes(id))return 'Ist schon in deiner Freundesliste.';
+async function addFriend(raw){const c=cleanCode(raw);if(c.length!==6)return 'Ein Spieler-Code hat 6 Zeichen.';if(c===S.code||normCode(c)===normCode(S.code))return 'Das ist dein eigener Code.';
+ let hit=Object.entries(FR).find(([,d])=>d&&d.code===c)||Object.entries(FR).find(([,d])=>d&&d.code&&normCode(d.code)===normCode(c));
+ if(!hit){try{const q=await DB.collection('players').where('code','==',c).limit(1).get();if(q&&q.docs&&q.docs[0]&&q.docs[0].id!==ME)hit=[q.docs[0].id,q.docs[0].data()]}catch(e){if(e&&e.code)dbFail(e)}}
+ if(!hit)return dbErr?'Die Online-Datenbank blockiert gerade ('+dbErr+'). In Firebase die Firestore-Regeln veröffentlichen – siehe Anleitung.':'Kein Spieler mit diesem Code gefunden. Dein Freund muss das Spiel einmal mit der neuesten Version geöffnet haben.';const id=hit[0];if(S.friends.includes(id))return 'Ist schon in deiner Freundesliste.';
  if(S.friends.length>=100)return 'Deine Freundesliste ist voll (100).';
  S.friends.push(id);S.unfr=S.unfr.filter(x=>x!==id);save();push(true);updFriendBtn();return ''}
 function friendsSheet(){
@@ -777,15 +790,16 @@ function friendsSheet(){
   if(!DB||!ME){el.innerHTML=`<h2 class="h">Freunde</h2><p>Melde dich an, damit du einen Spieler-Code bekommst und Freunde hinzufügen kannst.</p><button class="btn" data-x><span>Schließen</span></button>`;el.querySelector('[data-x]').onclick=c;return}
   const ids=S.friends.slice(),nm=ids.length?await names(ids):{},now=Date.now();
   el.innerHTML=`<h2 class="h">Freunde</h2><p>Gib deinen Spieler-Code an Freunde weiter. Wer dich hinzufügt, steht auch in deiner Liste.</p>
-  <div class="mycode"><small>Dein Spieler-Code</small><b class="h">${fmtCode(S.code)}</b><button class="btn y" data-cp><span>Kopieren</span></button></div>
+  <div class="mycode"><small>Dein Spieler-Code</small><b class="cd">${fmtCode(S.code)}</b><button class="btn y" data-cp><span>Kopieren</span></button>${inviteURL()?'<button class="btn p" data-inv style="grid-column:1/-1"><span>Einladungslink teilen</span></button>':''}</div>
   <form id="ff" class="addf"><input class="inp" id="fc" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Code, z. B. ABC-123" aria-label="Spieler-Code eines Freundes"><button class="btn y" type="submit"><span>Hinzufügen</span></button></form>
-  <p id="fmsg" class="fmsg"></p>
+  <p class="fstat ${dbErr?'bad':pushOk?'ok':''}">${dbErr?'Verbindung gestört: '+esc(dbErr)+(dbErr==='permission-denied'?' – die Firestore-Regeln sind nicht veröffentlicht.':''):pushOk?'Online verbunden · dein Code ist gespeichert · '+Object.keys(FR).length+' andere Spieler sichtbar':'Verbinde mit der Online-Datenbank …'}</p><p id="fmsg" class="fmsg"></p>
   <h3 class="h" style="margin:6px 0 8px;font-size:20px">Freundesliste (${ids.length})</h3>`+
   (ids.length?ids.map((id,k)=>{const d=FR[id]||{},on=now-num(d.at)<300000;return `<div class="frow"><span class="av" style="background:${['#ff5a5a','#b047ff','#4fc932','#259dff','#ff9a1a','#2bc4a0'][k%6]}">${esc((nm[id]||'?').charAt(0).toUpperCase())}</span><span><span class="h" style="font-size:18px">${esc(nm[id]||'Spieler')}</span><br><small>${d.level?'Insel '+num(d.level,999)+' · '+fmt(num(d.coins))+' Münzen':'noch keine Insel'}</small></span><span class="dot ${on?'on':''}" title="${on?'gerade aktiv':'nicht aktiv'}"></span><button class="xb" data-rm="${esc(id)}" aria-label="Freund entfernen">×</button></div>`}).join(''):'<p>Noch keine Freunde. Gib oben den Code eines Freundes ein.</p>')+
   `<button class="btn" data-x><span>Schließen</span></button>`;
   const m=el.querySelector('#fmsg');if(msg){m.textContent=msg[0];m.className='fmsg '+(msg[1]?'ok':'err')}
   el.querySelector('[data-x]').onclick=c;
   el.querySelector('[data-cp]').onclick=async()=>{try{await navigator.clipboard.writeText(fmtCode(S.code));toast('Code kopiert')}catch(e){toast('Kopieren nicht möglich – Code: '+fmtCode(S.code))}};
+  const inv=el.querySelector('[data-inv]');if(inv)inv.onclick=async()=>{const url=inviteURL(),txt='Spiel mit mir Sturmwurf Island! Mein Spieler-Code: '+fmtCode(S.code);try{if(navigator.share){await navigator.share({title:'Sturmwurf Island',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt+' '+url);toast('Einladungslink kopiert')}catch(e){toast(url)}};
   el.querySelector('#ff').onsubmit=async e=>{e.preventDefault();const v=el.querySelector('#fc').value,err=await addFriend(v);draw(err?[err,0]:['Freund hinzugefügt!',1])};
   el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const id=b.dataset.rm;S.friends=S.friends.filter(x=>x!==id);if(!S.unfr.includes(id))S.unfr.push(id);save();push(true);updFriendBtn();draw(['Freund entfernt',1])})};draw()});
 }
