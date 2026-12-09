@@ -44,6 +44,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .lvl{flex:none;background:linear-gradient(#fff36b,var(--y) 50%,var(--y2));color:#2a1a00;box-shadow:0 4px 0 #a86a00,0 7px 10px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.6)}
 .sub{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 6px;gap:8px}
 .sub .h{font-size:clamp(18px,5.5vw,24px);text-shadow:0 3px 0 rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tms{display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex:none}.timer.st{background:rgba(37,157,255,.35)}
 .timer{font-size:13px;background:rgba(0,0,0,.25);padding:4px 8px;border-radius:20px;white-space:nowrap}
 </style>
 <style>
@@ -76,7 +77,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
   <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#259dff"/><path d="M12 4.5l5.5 2v4.6c0 3.7-2.4 6.8-5.5 8.4z" fill="#8fd3ff"/></svg><b id="vShield">0</b></div>
   <div class="chip lvl"><b id="vLvl">1</b></div>
 </div>
-<div class="sub"><span class="h" id="vIsland">Pilz-Insel</span><span style="display:flex;gap:6px;align-items:center;flex:none"><span class="timer" id="vTimer">Würfe voll</span></span></div>
+<div class="sub"><span class="h" id="vIsland">Pilz-Insel</span><span class="tms"><span class="timer" id="vTimer">Würfe voll</span><span class="timer st" id="vSTimer">Schilde voll</span></span></div>
 
 <style>
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -199,6 +200,8 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .go{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff36b,var(--y) 45%,var(--y2));color:#3a2200;border:3px solid #fff7b0;box-shadow:0 0 0 5px #0c2363,0 9px 0 5px #050b26,0 16px 24px rgba(0,0,0,.4),0 0 30px rgba(255,224,61,.55),inset 0 3px 0 rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .1s}
 .go:active{transform:translateY(6px);box-shadow:0 0 0 5px #0c2363,0 3px 0 5px #050b26}
 .go .h{font-size:26px;line-height:1}.go small{font-size:13px}
+.go.auto{background:radial-gradient(circle at 50% 35%,#ffb3e6,#ff4db8 45%,#c2186f);color:#fff;animation:apulse 1s ease-in-out infinite}.go.auto .h{text-shadow:0 2px 0 rgba(0,0,0,.3)}@keyframes apulse{50%{transform:scale(1.06)}}
+.go{-webkit-touch-callout:none;touch-action:manipulation}
 .go[disabled]{filter:grayscale(.6) brightness(.85)}
 .side{display:flex;flex-direction:column;gap:8px}
 .btn{--e3:#050b26;min-height:46px;border-radius:10px;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--panel);border:2px solid rgba(255,255,255,.3);box-shadow:0 5px 0 var(--e3),0 8px 12px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.35);padding:6px 10px;transform:skewX(-6deg);font-family:'Lilita One';font-size:17px;text-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
@@ -256,9 +259,10 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 #splash.ok #spSt{border-color:#4fc932}
 #spInfo{max-width:340px;margin:0;font-weight:800;color:#e6f0ff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 #spGo{min-width:220px;font-size:22px}
+#spIdle{margin:0;background:#ff4d6d;color:#fff;font:400 18px 'Lilita One',sans-serif;padding:8px 14px;border-radius:12px;box-shadow:0 4px 0 #a3123f}
 #splash.out{opacity:0;pointer-events:none}
 </style>
-<div id="splash"><div class="hero" id="spHero"></div><h1>Sturmwurf<br>Island</h1><div id="spSt">Anmeldung wird geprüft …</div><p id="spInfo">Einen Moment – dein Spielstand wird gesucht.</p><button class="btn y" id="spGo" hidden><span>Spielen</span></button></div>
+<div id="splash"><div class="hero" id="spHero"></div><h1>Sturmwurf<br>Island</h1><p id="spIdle" hidden>Du warst zu lange inaktiv und wurdest abgemeldet.</p><div id="spSt">Anmeldung wird geprüft …</div><p id="spInfo">Einen Moment – dein Spielstand wird gesucht.</p><button class="btn y" id="spGo" hidden><span>Spielen</span></button></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -329,7 +333,7 @@ let S, busy=false;
 const fresh=()=>({coins:400,rolls:30,shields:1,shLast:Date.now(),pos:0,level:1,builds:[0,0,0,0,0],mult:1,last:Date.now(),built:0,st:Array(36).fill(0),cards:{},setsDone:[],llamas:[0,0,0,0,0],skins:[0],skin:0,chars:[0],char:0});
 function load(){try{const s=JSON.parse(localStorage.getItem('sturmwurf'));if(s&&s.builds)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 function save(){S.t=Date.now();try{localStorage.setItem('sturmwurf',JSON.stringify(S))}catch(e){}push();cloudSave()}
-S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(N).fill(0);if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(!S.cards||typeof S.cards!=='object'||Array.isArray(S.cards))S.cards={};if(!Array.isArray(S.setsDone))S.setsDone=[];if(S.st.length===28){const n=Array(N).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<N)S.st=Array(N).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=N)S.pos=0;if(typeof S.shLast!=='number')S.shLast=Date.now();if(S.shields>SHMAX)S.shields=SHMAX;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
+S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(N).fill(0);if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(!S.cards||typeof S.cards!=='object'||Array.isArray(S.cards))S.cards={};if(!Array.isArray(S.setsDone))S.setsDone=[];if(S.st.length===28){const n=Array(N).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<N)S.st=Array(N).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=N)S.pos=0;if(typeof S.rp!=='number'||!(S.rp>=0))S.rp=0;if(typeof S.sp!=='number'||!(S.sp>=0))S.sp=0;if(S.shields>SHMAX)S.shields=SHMAX;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
 
 const scale=()=>Math.pow(1.35,Math.min(S.level-1,20))*(1+Math.max(0,S.level-21)*.15);
 const val=(t,i)=>Math.round(t[3]*scale()*(1+(S.st[i]||0)*.75)/5)*5;
@@ -429,12 +433,24 @@ const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},RO
 for(const el of [$('d1'),$('d2')]){el.innerHTML=[1,2,3,4,5,6].map(n=>`<div class="f f${n}">${[...Array(9)].map((_,k)=>`<i class="${PIP[n].includes(k)?'on':''}"></i>`).join('')}</div>`).join('');el.dataset.sp=0}
 function setDie(el,n,spin){const sp=(+el.dataset.sp)+(spin?2:0);el.dataset.sp=sp;const [x,y]=ROT[n];el.style.transform=`rotateX(${sp*360+x-20}deg) rotateY(${sp*360+y+25}deg)`}
 function hud(){$('vCoins').textContent=fmt(S.coins);$('vRolls').textContent=S.rolls;$('vShield').textContent=S.shields+'/'+SHMAX;$('vLvl').textContent='Lv '+S.level;
- $('bMult').firstChild.innerHTML='× '+S.mult+'<small class="cm">Münzen ×'+S.mult+'</small>';$('vCost').textContent='−'+S.mult+(S.mult>1?' Würfe':' Wurf')+' · ×'+S.mult+' Münzen';$('bRoll').disabled=busy;save()}
+ $('bMult').firstChild.innerHTML='× '+S.mult+'<small class="cm">Münzen ×'+S.mult+'</small>';$('vCost').textContent='−'+S.mult+(S.mult>1?' Würfe':' Wurf')+' · ×'+S.mult+' Münzen';$('bRoll').disabled=busy&&!AUTO;setAutoUI();save()}
 const cap=()=>CAP0+(S.level-1)*CAPUP;
-function shRegen(){if(S.shields>=SHMAX){S.shLast=Date.now();return}const n=Math.floor((Date.now()-S.shLast)/SHREG);if(n>0){const add=Math.min(n,SHMAX-S.shields);S.shields+=add;S.shLast+=n*SHREG;if(S.shields>=SHMAX)S.shLast=Date.now();hud();toast('+'+add+' Gratis-Schild'+(add>1?'e':''))}}
-function regen(){shRegen();const CAP=cap();const n=Math.floor((Date.now()-S.last)/REG);if(S.rolls>=CAP){S.last=Date.now();$('vTimer').textContent='Würfe voll ('+CAP+')';return}
- if(n>0){S.rolls=Math.min(CAP,S.rolls+n*PER);S.last+=n*REG;hud()}
- const r=REG-(Date.now()-S.last),m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$('vTimer').textContent=`+${PER} Würfe in ${m}:${String(s).padStart(2,'0')}`}
+// Würfe und Schilde laden nur, solange das Spiel offen und online ist
+let lastTick=Date.now(),tickN=0;
+const mmss=r=>{r=Math.max(0,r);return Math.floor(r/60000)+':'+String(Math.floor(r%60000/1000)).padStart(2,'0')};
+function regen(){const now=Date.now();let dt=now-lastTick;lastTick=now;
+ const on=document.visibilityState==='visible'&&navigator.onLine!==false;
+ if(!on)dt=0;else if(dt>5000)dt=1000;
+ const CAP=cap();
+ if(S.rolls>=CAP){S.rp=0;$('vTimer').textContent='Würfe voll ('+CAP+')'}
+ else{S.rp=(S.rp||0)+dt;if(S.rp>=REG){S.rp-=REG;S.rolls=Math.min(CAP,S.rolls+PER);hud();toast('+'+PER+' Würfe')}
+  $('vTimer').textContent=on?`+${PER} Würfe in ${mmss(REG-S.rp)}`:'Würfe pausiert (offline)'}
+ if(S.shields>=SHMAX){S.sp=0;$('vSTimer').textContent='Schilde voll ('+SHMAX+')'}
+ else{S.sp=(S.sp||0)+dt;if(S.sp>=SHREG){S.sp-=SHREG;S.shields=Math.min(SHMAX,S.shields+1);hud();toast('+1 Gratis-Schild')}
+  $('vSTimer').textContent=on?`+1 Schild in ${mmss(SHREG-S.sp)}`:'Schilde pausiert (offline)'}
+ if(++tickN%15===0)save();
+}
+document.addEventListener('visibilitychange',()=>{lastTick=Date.now();if(document.visibilityState==='hidden')save()});
 
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function pop(txt,col){const d=document.createElement('div');d.className='pop';d.textContent=txt;if(col)d.style.color=col;board.appendChild(d);setTimeout(()=>d.remove(),1150)}
@@ -509,7 +525,7 @@ async function enemyHit(){
 
 async function roll(){
  if(busy)return;
- if(!canMult(S.mult)){if(S.rolls>0){S.mult=MULTS.filter(canMult).pop()||1;hud();toast('Multiplikator auf ×'+S.mult+' gesenkt')}else sheet(`<h2 class="h">Keine Würfe mehr</h2><p>Alle 30 Minuten bekommst du 30 neue Würfe (bis ${cap()}). Oder starte ein neues Spiel.</p><button class="btn y" data-x><span>Okay</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c);return}
+ if(!canMult(S.mult)){if(S.rolls>0){S.mult=MULTS.filter(canMult).pop()||1;hud();toast('Multiplikator auf ×'+S.mult+' gesenkt')}else sheet(`<h2 class="h">Keine Würfe mehr</h2><p>Alle 30 Minuten Spielzeit bekommst du 30 neue Würfe (nur solange das Spiel offen und online ist) (bis ${cap()}). Oder starte ein neues Spiel.</p><button class="btn y" data-x><span>Okay</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c);return}
  busy=true;S.rolls-=S.mult;hud();
  const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
  setDie($('d1'),a,true);setDie($('d2'),b,true);await wait(850);
@@ -538,12 +554,13 @@ function levelUp(){
 }
 function help(){sheet(`<h2 class="h">So spielst du</h2><p><b>Würfeln</b> bewegt dich übers Brett. Mit dem <b>Multiplikator</b> (×1 bis ×200; ×3 ab 30, ×5 ab 50, ×10 ab 100, ×20 ab 200, ×50 ab 500, ×100 ab 1.000 und ×200 ab 2.000 Würfen) kostet ein Wurf mehr Würfe, aber jede Belohnung zählt mehrfach.</p>
 <p>${ic('loc','width="18" height="18" style="vertical-align:-3px"')} Orte zahlen Münzen – je seltener die Farbe, desto mehr. ${ic('loot','width="18" height="18" style="vertical-align:-3px"')} Beutekiste: Zufallsbeute. ${ic('raid','width="18" height="18" style="vertical-align:-3px"')} Höhlen-Raid und ${ic('atk','width="18" height="18" style="vertical-align:-3px"')} Angriff sind Minispiele.</p>
-<p>${ic('storm','width="18" height="18" style="vertical-align:-3px"')} Die Sturmzone kostet 10 % deiner Münzen, außer ein Schild blockt. Du kannst bis zu 10 Schilde haben und bekommst alle 20 Minuten ein Gratis-Schild. Gegner greifen dich manchmal auch an. Bei einem Pasch ist der Wurf gratis.</p>
+<p>${ic('storm','width="18" height="18" style="vertical-align:-3px"')} Die Sturmzone kostet 10 % deiner Münzen, außer ein Schild blockt. Du kannst bis zu 10 Schilde haben und bekommst alle 20 Minuten Spielzeit ein Gratis-Schild (nur online). Gegner greifen dich manchmal auch an. Bei einem Pasch ist der Wurf gratis.</p>
 <p>${ic('friend','width="18" height="18" style="vertical-align:-3px"')} <b>Freunde-Angriff:</b> Auf den 4 Freunde-Feldern greifst du echte Mitspieler an: Du wählst selbst, welches Gebäude du triffst – es verliert einen Stern, und du klaust Münzen – außer sie haben ein Schild. Sie können sich auch an dir rächen! Teile das Spiel, damit deine Freunde mitspielen.</p>
 <p><b>Karten-Album:</b> Auf den pinken Kartenkisten-Feldern bekommst du je 3 Sammelkarten. Doppelte Karten tauschst du im Kisten-Shop beim Album gegen Stein-Kiste (100), Eisen-Kiste (300) oder Diamant-Kiste (500). Jedes Level hat ein eigenes Set mit 9 Karten von ★ bis ★★★★★. Ein volles Set bringt Würfe: Set 1 gibt 100, danach jedes Set 50 mehr, ab Level 15 je 100 mehr und ab Level 30 je 150 mehr.</p>
 <p><b>Shop:</b> Neben den Würfeln kaufst du neue Würfel-Designs (mit Würfen, ab 50) und neue Spielfiguren (mit Münzen, ab 50K).</p>
 <p><b>Straßen ausbauen:</b> Nur wenn du auf einer Straße landest, kannst du sie um eine Stufe aufwerten (bis Stufe 5). Sie zahlt dann mehr, und für jedes Upgrade bekommst du ein geheimes Lama – je höher die Stufe, desto seltener. Auf Stufe 5 wartet das seltenste. Bei jedem Level-Aufstieg werden alle Straßen wieder auf Stufe 0 zurückgesetzt (deine Lamas behältst du). Jedes Lama bringt Münzen und Würfe: Stufe 1 gibt 5 Würfe, Stufe 2 10, Stufe 3 15, Stufe 4 20 und Stufe 5 25.</p>
-<p>Mit Münzen baust du Wahrzeichen. Sind alle fünf fertig, geht's zur nächsten Insel – bis Level 100, und jede Insel hat ein eigenes Design. Alle 30 Minuten bekommst du 30 neue Würfe, bis zum Maximum: 500 Würfe auf Level 1, und mit jedem Level-Aufstieg 200 mehr (jetzt ${cap()}).</p><button class="btn y" data-x><span>Verstanden</span></button><button class="btn p" data-n><span>Neues Spiel</span></button><button class="btn" data-lite><span>Energiesparmodus: ${document.documentElement.classList.contains('lite')?'an':'aus'}</span></button><button class="btn" data-a><span>Admin</span></button>${window.STANDALONE?'<button class="btn" data-o><span>Abmelden</span></button>':''}`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-lite]').onclick=e=>{const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('sturmwurf-lite',on?'1':'')}catch(_){}e.currentTarget.firstChild.textContent='Energiesparmodus: '+(on?'an':'aus')};const lo=el.querySelector('[data-o]');if(lo)lo.onclick=()=>{if(window.googleLogout)window.googleLogout()};el.querySelector('[data-a]').onclick=()=>{c();setTimeout(admin,200)};el.querySelector('[data-n]').onclick=()=>{c();setTimeout(resetAsk,200)}})}
+<p><b>Auto-Würfeln:</b> Halte den Würfeln-Button lange gedrückt, dann würfelt das Spiel von selbst und wählt bei Minispielen zufällig. Einmal tippen stoppt es. Nach 10 Minuten ohne Aktivität wirst du automatisch abgemeldet.</p>
+<p>Mit Münzen baust du Wahrzeichen. Sind alle fünf fertig, geht's zur nächsten Insel – bis Level 100, und jede Insel hat ein eigenes Design. Alle 30 Minuten Spielzeit bekommst du 30 neue Würfe (nur solange das Spiel offen und online ist), bis zum Maximum: 500 Würfe auf Level 1, und mit jedem Level-Aufstieg 200 mehr (jetzt ${cap()}).</p><button class="btn y" data-x><span>Verstanden</span></button><button class="btn p" data-n><span>Neues Spiel</span></button><button class="btn" data-lite><span>Energiesparmodus: ${document.documentElement.classList.contains('lite')?'an':'aus'}</span></button><button class="btn" data-a><span>Admin</span></button>${window.STANDALONE?'<button class="btn" data-o><span>Abmelden</span></button>':''}`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-lite]').onclick=e=>{const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('sturmwurf-lite',on?'1':'')}catch(_){}e.currentTarget.firstChild.textContent='Energiesparmodus: '+(on?'an':'aus')};const lo=el.querySelector('[data-o]');if(lo)lo.onclick=()=>{if(window.googleLogout)window.googleLogout()};el.querySelector('[data-a]').onclick=()=>{c();setTimeout(admin,200)};el.querySelector('[data-n]').onclick=()=>{c();setTimeout(resetAsk,200)}})}
 async function street(i){
  const t=T[i];
  await sheet('',(el,c)=>{const lv=S.st[i]||0,co=upCost(i),max=lv>=5;
@@ -564,7 +581,31 @@ function lamaStall(){
 }
 function resetAsk(){sheet(`<h2 class="h">Neues Spiel?</h2><p>Dein ganzer Fortschritt wird gelöscht, auch deine Lamas.</p><button class="btn p" data-y><span>Ja, neu starten</span></button><button class="btn" data-x><span>Abbrechen</span></button>`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-y]').onclick=()=>{S=fresh();applySkin();applyChar();hud();drawTiles();drawIsland();placePawn();c()}})}
 
-$('bRoll').onclick=roll;
+// ---------- Auto-Würfeln (lange auf den Würfeln-Button drücken)
+let AUTO=false,autoT=0,lpT=0,lpFired=false;
+function setAutoUI(){const b=$('bRoll');if(!b)return;b.classList.toggle('auto',AUTO);b.querySelector('.h').textContent=AUTO?'AUTO':'WÜRFELN';if(AUTO)$('vCost').textContent='Tippen = Stopp'}
+function autoPilot(){lastAct=Date.now();if(!$('ov').classList.contains('on'))return;const el=$('sheet'),rnd=a=>a[Math.floor(Math.random()*a.length)];
+ const rd=el.querySelector('#rd'),caves=[...el.querySelectorAll('.cave:not(.open)')];if(rd&&rd.disabled&&caves.length){rnd(caves).click();return}if(rd&&!rd.disabled){rd.click();return}
+ const foe=[...el.querySelectorAll('.foe:not([disabled])')];if(foe.length){rnd(foe).click();return}
+ const tb=[...el.querySelectorAll('.tb:not([disabled])')];if(tb.length){rnd(tb).click();return}
+ const x=el.querySelector('[data-x]');if(x)x.click()}
+async function autoLoop(){while(AUTO){if(busy){await wait(250);continue}if(S.rolls<1){stopAuto();toast('Auto-Würfeln gestoppt: keine Würfe mehr');break}await roll();await wait(300)}}
+function startAuto(){if(AUTO)return;AUTO=true;autoT=setInterval(autoPilot,420);hud();toast('Auto-Würfeln an – tippe zum Stoppen');autoLoop()}
+function stopAuto(){if(!AUTO)return;AUTO=false;clearInterval(autoT);hud()}
+{const b=$('bRoll');
+ b.addEventListener('pointerdown',()=>{lpFired=false;clearTimeout(lpT);if(AUTO)return;lpT=setTimeout(()=>{lpFired=true;if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}startAuto()},600)});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lpT)));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.onclick=()=>{if(lpFired){lpFired=false;return}if(AUTO){stopAuto();toast('Auto-Würfeln aus');return}roll()}}
+// ---------- Abmelden nach 10 Minuten Inaktivität
+let lastAct=Date.now(),idleOut=false;const IDLE=600000;
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+async function idleLogout(){if(idleOut)return;idleOut=true;stopAuto();save();
+ try{if(DB&&ME&&cloudReady)await Promise.race([DB.collection('data/users/'+ME).doc('save').set({t:S.t||Date.now(),s:JSON.stringify(S)}),wait(3000)])}catch(e){}
+ try{sessionStorage.setItem('sturmwurf-idle','1')}catch(e){}
+ if(window.STANDALONE&&window.googleLogout)window.googleLogout();else location.reload()}
+function idleCheck(){if(splashDone&&!idleOut&&Date.now()-lastAct>IDLE)idleLogout()}
+setInterval(idleCheck,5000);
 $('bMult').onclick=()=>{if(busy)return;
  sheet('',(el,c)=>{el.innerHTML=`<h2 class="h">Multiplikator</h2><p>Ein Wurf kostet so viele Würfe wie der Multiplikator – dafür bekommst du so viel mehr Münzen: ×2 = doppelte Münzen, ×50 = 50-fache Münzen. Auch Würfe aus Belohnungen zählen mehrfach. Große Multiplikatoren brauchst du einen Vorrat: ×3 ab 30, ×5 ab 50, ×10 ab 100, ×20 ab 200, ×50 ab 500, ×100 ab 1.000, ×200 ab 2.000 Würfen. Du hast <b style="color:var(--y)">${S.rolls}</b>.</p><div class="ag">${MULTS.map(m=>{const ok=canMult(m),sel=S.mult===m;return `<button class="btn ${sel?'y':ok?'':'lk'}" data-m="${m}" ${ok?'':'disabled'}><span>×${m}${ok?'':'<br><small style="font-size:12px">ab '+fmt(Math.max(m,NEED[m]||0))+'</small>'}</span></button>`}).join('')}</div><button class="btn" data-x><span>Fertig</span></button>`;
   el.querySelector('[data-x]').onclick=c;el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mult=+b.dataset.m;hud();c()})})};
@@ -747,7 +788,8 @@ setDie($('d1'),5);setDie($('d2'),2);drawTiles();drawIsland();hud();regen();setIn
 requestAnimationFrame(()=>{fitProps();placePawn(true)});
 let seen=false;try{seen=localStorage.getItem('sturmwurf-hi')}catch(e){}
 $('spHero').innerHTML=heroSVG(S.char);
-$('spGo').onclick=()=>{if(window.STANDALONE&&!cloudReady){if(window.googleLogin)window.googleLogin();return}splashDone=true;$('splash').classList.add('out');setTimeout(()=>$('splash').remove(),400);if(!seen){help();try{localStorage.setItem('sturmwurf-hi','1')}catch(e){}}};
+try{if(sessionStorage.getItem('sturmwurf-idle')){sessionStorage.removeItem('sturmwurf-idle');$('spIdle').hidden=false}}catch(e){}
+$('spGo').onclick=()=>{lastAct=Date.now();if(window.STANDALONE&&!cloudReady){if(window.googleLogin)window.googleLogin();return}splashDone=true;$('splash').classList.add('out');setTimeout(()=>$('splash').remove(),400);if(!seen){help();try{localStorage.setItem('sturmwurf-hi','1')}catch(e){}}};
 }
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
