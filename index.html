@@ -41,6 +41,13 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .chip>*{transform:skewX(6deg)}
 .chip b{font-family:'Lilita One';font-weight:400;font-size:18px;white-space:nowrap}
 .chip svg{width:22px;height:22px;flex:none}
+.frc{flex:none;color:#fff;cursor:pointer;font:inherit}.frc b{font-size:16px!important}
+.mycode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:linear-gradient(135deg,rgba(255,224,61,.2),rgba(255,255,255,.06));border:2px solid var(--y);border-radius:14px;padding:10px 12px;margin-bottom:10px}.mycode small{grid-column:1/-1;color:#d6e2ff}.mycode b{font-size:34px;letter-spacing:3px;color:var(--y)}.sheet .mycode .btn{margin:0;width:auto}
+.addf{display:flex;gap:8px}.sheet .addf .btn{margin:0;width:auto;flex:none}.addf .inp{flex:1;min-width:0}.addf .inp{text-transform:uppercase}.addf .inp::placeholder{text-transform:none}
+.fmsg{min-height:1.2em;margin:6px 0 4px!important}.fmsg.ok{color:#9cf06e!important}.fmsg.err{color:#ff9bb0!important}
+.frow{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:8px;margin-bottom:8px}.frow .av{width:48px;height:48px}
+.dot{width:12px;height:12px;border-radius:50%;background:#59657a}.dot.on{background:#4fc932;box-shadow:0 0 6px #4fc932}
+.xb{width:40px;height:40px;border-radius:10px;background:rgba(255,77,109,.25);font:400 22px 'Lilita One',sans-serif}
 .lvl{flex:none;background:linear-gradient(#fff36b,var(--y) 50%,var(--y2));color:#2a1a00;box-shadow:0 4px 0 #a86a00,0 7px 10px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.6)}
 .sub{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 6px;gap:8px}
 .sub .h{font-size:clamp(18px,5.5vw,24px);text-shadow:0 3px 0 rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -75,6 +82,7 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
   <div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f5a800"/><circle cx="12" cy="12" r="7.5" fill="#ffe03d"/><path d="M13 5l-5 8h4l-1 6 5-8h-4z" fill="#f5a800"/></svg><b id="vCoins">0</b></div>
   <div class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff"/><circle cx="8" cy="8" r="2" fill="#0c2363"/><circle cx="16" cy="16" r="2" fill="#0c2363"/><circle cx="12" cy="12" r="2" fill="#0c2363"/></svg><b id="vRolls">0</b></div>
   <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#259dff"/><path d="M12 4.5l5.5 2v4.6c0 3.7-2.4 6.8-5.5 8.4z" fill="#8fd3ff"/></svg><b id="vShield">0</b></div>
+  <button class="chip frc" id="bFr" aria-label="Freunde"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="#fff"/><path d="M1 21c0-6 3-9 7-9s7 3 7 9z" fill="#fff"/><circle cx="17" cy="7" r="3.5" fill="#ffe03d"/><path d="M11 20c0-5 2.5-8 6-8s6 3 6 8z" fill="#ffe03d"/></svg><b id="vFr">0</b></button>
   <div class="chip lvl"><b id="vLvl">1</b></div>
 </div>
 <div class="sub"><span class="h" id="vIsland">Pilz-Insel</span><span class="tms"><span class="timer" id="vTimer">Würfe voll</span><span class="timer st" id="vSTimer">Schilde voll</span></span></div>
@@ -183,6 +191,14 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important}html
 .row.cs{grid-template-columns:104px minmax(0,1fr);align-items:center}.cs .ci svg{width:104px;height:88px}.row .btn.cb{width:100%;margin-top:8px}.row .btn.cb[disabled]{opacity:.45}
 .albb{position:absolute;left:0;top:50%;margin-top:-24px;--e3:#7a0f45!important;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 55%),#d6267a!important;font-size:15px!important;padding:6px 8px!important}
 .albb svg{width:20px;height:20px;vertical-align:-4px;margin-right:3px}
+.isl{display:block;width:min(230px,62vw);height:auto;margin:0 auto 4px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.dig{aspect-ratio:1.5;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,#2a170a 0 30%,#5a361a 31% 55%,#8a5a2b 56% 70%,#b07a40 71%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 18px 'Lilita One',sans-serif;color:#ffd9a8;transition:transform .15s}
+.dig:not(.open):active{transform:scale(.95)}.dig svg{width:34px;height:34px}
+.dig.open.gold{background:radial-gradient(ellipse at 50% 55%,#fff36b 0 25%,#ffd23d 26% 50%,#c98a00 51% 70%,#8a5a2b 71%);color:#3a2200;animation:rv .5s cubic-bezier(.3,1.6,.6,1)}
+.dig.open.empty{background:radial-gradient(ellipse at 50% 58%,#3a3f50 0 40%,#59657a 41% 70%,#8a5a2b 71%);color:#c9d4e6}
+.dig[disabled]:not(.open){opacity:.55}
+.dres{text-align:center;font:400 28px 'Lilita One',sans-serif;margin:4px 0}.dres.p{color:#ffe03d;text-shadow:0 3px 0 #a86a00}.dres.g{color:#9cf06e}.dres.n{color:#c9d4e6}
 .skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0}
 .skc{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 6px 8px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
 .skc.sel{border-color:var(--y);box-shadow:0 0 14px rgba(255,224,61,.5),inset 0 -4px 0 rgba(0,0,0,.3)}
@@ -330,12 +346,13 @@ const ic=(k,s='')=>`<svg viewBox="0 0 24 24" ${s}>${ICON[k]}</svg>`;
 
 try{if(localStorage.getItem('sturmwurf-lite'))document.documentElement.classList.add('lite')}catch(e){}
 let S, busy=false;
-const fresh=()=>({coins:400,rolls:30,shields:1,shLast:Date.now(),pos:0,level:1,builds:[0,0,0,0,0],mult:1,last:Date.now(),built:0,st:Array(36).fill(0),cards:{},setsDone:[],llamas:[0,0,0,0,0],skins:[0],skin:0,chars:[0],char:0});
+const fresh=()=>({coins:400,rolls:30,shields:1,shLast:Date.now(),pos:0,level:1,builds:[0,0,0,0,0],mult:1,last:Date.now(),built:0,st:Array(36).fill(0),cards:{},setsDone:[],friends:[],unfr:[],code:'',llamas:[0,0,0,0,0],skins:[0],skin:0,chars:[0],char:0});
 function load(){try{const s=JSON.parse(localStorage.getItem('sturmwurf'));if(s&&s.builds)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 function save(){S.t=Date.now();try{localStorage.setItem('sturmwurf',JSON.stringify(S))}catch(e){}push();cloudSave()}
-S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(N).fill(0);if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(!S.cards||typeof S.cards!=='object'||Array.isArray(S.cards))S.cards={};if(!Array.isArray(S.setsDone))S.setsDone=[];if(S.st.length===28){const n=Array(N).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<N)S.st=Array(N).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=N)S.pos=0;if(typeof S.rp!=='number'||!(S.rp>=0))S.rp=0;if(typeof S.sp!=='number'||!(S.sp>=0))S.sp=0;if(S.shields>SHMAX)S.shields=SHMAX;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
+S=load();function sanitize(){if(!Array.isArray(S.st))S.st=Array(N).fill(0);if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(!S.cards||typeof S.cards!=='object'||Array.isArray(S.cards))S.cards={};if(!Array.isArray(S.setsDone))S.setsDone=[];if(!Array.isArray(S.friends))S.friends=[];S.friends=S.friends.filter(x=>typeof x==='string').slice(0,100);if(!Array.isArray(S.unfr))S.unfr=[];if(typeof S.code!=='string')S.code='';if(S.st.length===28){const n=Array(N).fill(0);OLDN.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length===32){const n=Array(N).fill(0);OLD32.forEach((nm,i)=>{if(!nm)return;const j=T.findIndex(t=>t[1]===nm);if(j>=0)n[j]=S.st[i]||0});S.st=n}if(S.st.length<N)S.st=Array(N).fill(0);if(!Array.isArray(S.llamas))S.llamas=[0,0,0,0,0];if(S.pos>=N)S.pos=0;if(typeof S.rp!=='number'||!(S.rp>=0))S.rp=0;if(typeof S.sp!=='number'||!(S.sp>=0))S.sp=0;if(S.shields>SHMAX)S.shields=SHMAX;if(!Array.isArray(S.skins))S.skins=[0];if(typeof S.skin!=='number')S.skin=0;if(!Array.isArray(S.chars))S.chars=[0];if(typeof S.char!=='number'||!S.chars.includes(S.char))S.char=0;}sanitize();const localT0=S.t||0;
 
-const scale=()=>Math.pow(1.35,Math.min(S.level-1,20))*(1+Math.max(0,S.level-21)*.15);
+const scaleAt=L=>Math.pow(1.35,Math.min(L-1,20))*(1+Math.max(0,L-21)*.15);
+const scale=()=>scaleAt(S.level);
 const val=(t,i)=>Math.round(t[3]*scale()*(1+(S.st[i]||0)*.75)/5)*5;
 const upCost=i=>Math.round(T[i][3]*6*Math.pow((S.st[i]||0)+1,1.6)*scale()/10)*10;
 const fmt=n=>n>=1e9?(n/1e9).toFixed(1).replace('.',',')+' Mrd':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mio':n>=1e4?Math.round(n/1e3)+'K':n.toLocaleString('de-DE');
@@ -470,7 +487,7 @@ async function land(){
  else if(t[0]==='shield'){if(S.shields<SHMAX){S.shields++;pop('+1 Schild','#8fd3ff');toast('Schild aufgeladen!')}else{gain(Math.round(50*sc)*m);toast('Schilde voll – Bonus-Münzen')}}
  else if(t[0]==='ship'){S.rolls+=2*m;pop('+'+2*m+' Würfe','#fff');toast('Das Luftschiff wirft Würfel ab!')}
  else if(t[0]==='tax'){const c=Math.min(S.coins,Math.round(40*sc)*m);S.coins-=c;pop('−'+fmt(c),'#ff8a8a');toast('Reparatur: −'+fmt(c)+' Münzen')}
- else if(t[0]==='storm'){if(S.shields>0){S.shields--;pop('Geblockt!','#8fd3ff');toast('Dein Schild hält den Sturm ab')}else{const c=Math.round(S.coins*.1);S.coins-=c;pop('−'+fmt(c),'#d9b3ff');toast('Der Sturm erwischt dich: −'+fmt(c))}}
+ else if(t[0]==='storm') await stormDig();
  else if(t[0]==='loot') await loot();
  else if(t[0]==='raid') await raid();
  else if(t[0]==='atk') await attack();
@@ -554,11 +571,12 @@ function levelUp(){
 }
 function help(){sheet(`<h2 class="h">So spielst du</h2><p><b>Würfeln</b> bewegt dich übers Brett. Mit dem <b>Multiplikator</b> (×1 bis ×200; ×3 ab 30, ×5 ab 50, ×10 ab 100, ×20 ab 200, ×50 ab 500, ×100 ab 1.000 und ×200 ab 2.000 Würfen) kostet ein Wurf mehr Würfe, aber jede Belohnung zählt mehrfach.</p>
 <p>${ic('loc','width="18" height="18" style="vertical-align:-3px"')} Orte zahlen Münzen – je seltener die Farbe, desto mehr. ${ic('loot','width="18" height="18" style="vertical-align:-3px"')} Beutekiste: Zufallsbeute. ${ic('raid','width="18" height="18" style="vertical-align:-3px"')} Höhlen-Raid und ${ic('atk','width="18" height="18" style="vertical-align:-3px"')} Angriff sind Minispiele.</p>
-<p>${ic('storm','width="18" height="18" style="vertical-align:-3px"')} Die Sturmzone kostet 10 % deiner Münzen, außer ein Schild blockt. Du kannst bis zu 10 Schilde haben und bekommst alle 20 Minuten Spielzeit ein Gratis-Schild (nur online). Gegner greifen dich manchmal auch an. Bei einem Pasch ist der Wurf gratis.</p>
+<p>${ic('storm','width="18" height="18" style="vertical-align:-3px"')} Auf dem Sturm-Feld gräbst du auf der Insel eines Freundes nach Münzen: Von 4 Löchern sind 3 voll und 1 leer. Alle 3 vollen gefunden ist eine perfekte Ausgrabung, triffst du vorher das leere, ist es eine gute Ausgrabung. Je höher die Insel, desto mehr Münzen. Du kannst bis zu 10 Schilde haben und bekommst alle 20 Minuten Spielzeit ein Gratis-Schild (nur online). Gegner greifen dich manchmal auch an. Bei einem Pasch ist der Wurf gratis.</p>
 <p>${ic('friend','width="18" height="18" style="vertical-align:-3px"')} <b>Freunde-Angriff:</b> Auf den 4 Freunde-Feldern greifst du echte Mitspieler an: Du wählst selbst, welches Gebäude du triffst – es verliert einen Stern, und du klaust Münzen – außer sie haben ein Schild. Sie können sich auch an dir rächen! Teile das Spiel, damit deine Freunde mitspielen.</p>
 <p><b>Karten-Album:</b> Auf den pinken Kartenkisten-Feldern bekommst du je 3 Sammelkarten. Doppelte Karten tauschst du im Kisten-Shop beim Album gegen Stein-Kiste (100), Eisen-Kiste (300) oder Diamant-Kiste (500). Jedes Level hat ein eigenes Set mit 9 Karten von ★ bis ★★★★★. Ein volles Set bringt Würfe: Set 1 gibt 100, danach jedes Set 50 mehr, ab Level 15 je 100 mehr und ab Level 30 je 150 mehr.</p>
 <p><b>Shop:</b> Neben den Würfeln kaufst du neue Würfel-Designs (mit Würfen, ab 50) und neue Spielfiguren (mit Münzen, ab 50K).</p>
 <p><b>Straßen ausbauen:</b> Nur wenn du auf einer Straße landest, kannst du sie um eine Stufe aufwerten (bis Stufe 5). Sie zahlt dann mehr, und für jedes Upgrade bekommst du ein geheimes Lama – je höher die Stufe, desto seltener. Auf Stufe 5 wartet das seltenste. Bei jedem Level-Aufstieg werden alle Straßen wieder auf Stufe 0 zurückgesetzt (deine Lamas behältst du). Jedes Lama bringt Münzen und Würfe: Stufe 1 gibt 5 Würfe, Stufe 2 10, Stufe 3 15, Stufe 4 20 und Stufe 5 25.</p>
+<p><b>Freunde:</b> Nach der Anmeldung bekommst du einen Spieler-Code. Über den Freunde-Button oben gibst du Codes von Freunden ein. Wer dich hinzufügt, landet auch in deiner Liste. Auf den Freunde-Feldern greifst du deine Freunde an.</p>
 <p><b>Auto-Würfeln:</b> Halte den Würfeln-Button lange gedrückt, dann würfelt das Spiel von selbst und wählt bei Minispielen zufällig. Einmal tippen stoppt es. Nach 10 Minuten ohne Aktivität wirst du automatisch abgemeldet.</p>
 <p>Mit Münzen baust du Wahrzeichen. Sind alle fünf fertig, geht's zur nächsten Insel – bis Level 100, und jede Insel hat ein eigenes Design. Alle 30 Minuten Spielzeit bekommst du 30 neue Würfe (nur solange das Spiel offen und online ist), bis zum Maximum: 500 Würfe auf Level 1, und mit jedem Level-Aufstieg 200 mehr (jetzt ${cap()}).</p><button class="btn y" data-x><span>Verstanden</span></button><button class="btn p" data-n><span>Neues Spiel</span></button><button class="btn" data-lite><span>Energiesparmodus: ${document.documentElement.classList.contains('lite')?'an':'aus'}</span></button><button class="btn" data-a><span>Admin</span></button>${window.STANDALONE?'<button class="btn" data-o><span>Abmelden</span></button>':''}`,(el,c)=>{el.querySelector('[data-x]').onclick=c;el.querySelector('[data-lite]').onclick=e=>{const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('sturmwurf-lite',on?'1':'')}catch(_){}e.currentTarget.firstChild.textContent='Energiesparmodus: '+(on?'an':'aus')};const lo=el.querySelector('[data-o]');if(lo)lo.onclick=()=>{if(window.googleLogout)window.googleLogout()};el.querySelector('[data-a]').onclick=()=>{c();setTimeout(admin,200)};el.querySelector('[data-n]').onclick=()=>{c();setTimeout(resetAsk,200)}})}
 async function street(i){
@@ -587,6 +605,7 @@ function setAutoUI(){const b=$('bRoll');if(!b)return;b.classList.toggle('auto',A
 function autoPilot(){lastAct=Date.now();if(!$('ov').classList.contains('on'))return;const el=$('sheet'),rnd=a=>a[Math.floor(Math.random()*a.length)];
  const rd=el.querySelector('#rd'),caves=[...el.querySelectorAll('.cave:not(.open)')];if(rd&&rd.disabled&&caves.length){rnd(caves).click();return}if(rd&&!rd.disabled){rd.click();return}
  const foe=[...el.querySelectorAll('.foe:not([disabled])')];if(foe.length){rnd(foe).click();return}
+ const dg=[...el.querySelectorAll('.dig:not(.open):not([disabled])')];if(dg.length){rnd(dg).click();return}
  const tb=[...el.querySelectorAll('.tb:not([disabled])')];if(tb.length){rnd(tb).click();return}
  const x=el.querySelector('[data-x]');if(x)x.click()}
 async function autoLoop(){while(AUTO){if(busy){await wait(250);continue}if(S.rolls<1){stopAuto();toast('Auto-Würfeln gestoppt: keine Würfe mehr');break}await roll();await wait(300)}}
@@ -710,9 +729,9 @@ function loginOff(msg){if(splashDone||cloudReady)return;if(window.STANDALONE){$(
 if(!window.STANDALONE)setTimeout(loginOff,10000);
 // ---------- Freunde (geteilter Spielstand)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=(v,max=1e12)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};
+const num=(v,max=1e15)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0};
 let DB=null,ME=null,UP=null,FR={},ATK=[],pt=0,lastPush='';
-function push(now){if(!DB||!ME)return;clearTimeout(pt);pt=setTimeout(()=>{const d={coins:S.coins,shields:S.shields,...(window.__pname?{name:String(window.__pname).slice(0,40)}:{}),level:S.level,builds:S.builds,lastHit:S.lastHit||0,at:Date.now()};const k=JSON.stringify([d.coins,d.shields,d.level,d.builds,d.lastHit]);if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).catch(()=>{lastPush=''})},now?0:3000)}
+function push(now){if(!DB||!ME)return;clearTimeout(pt);pt=setTimeout(()=>{const d={coins:S.coins,shields:S.shields,...(window.__pname?{name:String(window.__pname).slice(0,40)}:{}),level:S.level,builds:S.builds,lastHit:S.lastHit||0,at:Date.now(),...(S.code?{code:S.code}:{}),fr:S.friends.slice(0,100)};const k=JSON.stringify([d.coins,d.shields,d.level,d.builds,d.lastHit,d.code,d.fr]);if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).catch(()=>{lastPush=''})},now?0:3000)}
 async function names(ids){const out={};try{const ps=UP?await UP.profiles(ids):{};ids.forEach(id=>out[id]=(ps&&ps[id]&&ps[id].name)||'Spieler')}catch(e){ids.forEach(id=>out[id]='Spieler')}return out}
 async function applyHits(hits){
  hits.sort((a,b)=>a.at-b.at);let lost=0,bl=0;
@@ -731,15 +750,67 @@ async function connect(){try{if(!window.claude||!window.claude.use)return loginO
  const mine=await db.doc('players/'+id).get().catch(()=>null);if(mine&&mine.exists){const d=mine.data();if(num(d.lastHit)>(S.lastHit||0))S.lastHit=num(d.lastHit)}
  if(!S.lastHit)S.lastHit=Date.now();
  const ma=await db.doc('atk/'+id).get().catch(()=>null);ATK=ma&&ma.exists&&Array.isArray(ma.data().list)?ma.data().list.slice(-30):[];
- db.collection('players').onSnapshot(sn=>{const f={};sn.docs.forEach(d=>{if(d.id!==ME)f[d.id]=d.data()});FR=f},()=>{});
+ db.collection('players').onSnapshot(sn=>{const f={};sn.docs.forEach(d=>{if(d.id!==ME)f[d.id]=d.data()});FR=f;friendSync()},()=>{});
  db.collection('atk').onSnapshot(sn=>{const hits=[];sn.docs.forEach(d=>{if(d.id===ME)return;const a=d.data().list;if(Array.isArray(a))a.forEach(x=>{if(x&&x.to===ME&&num(x.at)>(S.lastHit||0))hits.push({amt:num(x.amt),blocked:!!x.blocked,b:Number.isInteger(x.b)?x.b:-1,at:num(x.at),from:d.id})})});if(hits.length)applyHits(hits)},()=>{});
  save();push(true);
 }catch(e){loginOff()}}
 window.__connect=connect;window.__loginOff=loginOff;if(!window.STANDALONE)connect();
+// ---------- Freundesliste mit Spieler-Codes
+const CODEABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const fmtCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'…';
+const cleanCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+let syncedOnce=false;
+function friendSync(){if(!ME)return;
+ if(!S.code){const used=new Set(Object.values(FR).map(d=>d&&d.code));let c;do{c=[...Array(6)].map(()=>CODEABC[Math.floor(Math.random()*CODEABC.length)]).join('')}while(used.has(c));S.code=c;save();push(true);updFriendBtn()}
+ const added=[];Object.entries(FR).forEach(([id,d])=>{if(d&&Array.isArray(d.fr)&&d.fr.includes(ME)&&!S.friends.includes(id)&&!S.unfr.includes(id)&&S.friends.length<100){S.friends.push(id);added.push(id)}});
+ if(added.length){save();push(true);names(added).then(nm=>toast(added.map(i=>nm[i]).join(', ')+(added.length>1?' haben':' hat')+' dich als Freund hinzugefügt'))}
+ syncedOnce=true;updFriendBtn()}
+function updFriendBtn(){const b=$('vFr');if(b)b.textContent=S.friends.length}
+async function addFriend(raw){const c=cleanCode(raw);if(c.length!==6)return 'Ein Spieler-Code hat 6 Zeichen.';if(c===S.code)return 'Das ist dein eigener Code.';
+ let hit=Object.entries(FR).find(([,d])=>d&&d.code===c);
+ if(!hit){try{const q=await DB.collection('players').where('code','==',c).limit(1).get();if(q&&q.docs&&q.docs[0]&&q.docs[0].id!==ME)hit=[q.docs[0].id,q.docs[0].data()]}catch(e){}}
+ if(!hit)return 'Kein Spieler mit diesem Code gefunden.';const id=hit[0];if(S.friends.includes(id))return 'Ist schon in deiner Freundesliste.';
+ if(S.friends.length>=100)return 'Deine Freundesliste ist voll (100).';
+ S.friends.push(id);S.unfr=S.unfr.filter(x=>x!==id);save();push(true);updFriendBtn();return ''}
+function friendsSheet(){
+ sheet('',(el,c)=>{const draw=async(msg)=>{
+  if(!DB||!ME){el.innerHTML=`<h2 class="h">Freunde</h2><p>Melde dich an, damit du einen Spieler-Code bekommst und Freunde hinzufügen kannst.</p><button class="btn" data-x><span>Schließen</span></button>`;el.querySelector('[data-x]').onclick=c;return}
+  const ids=S.friends.slice(),nm=ids.length?await names(ids):{},now=Date.now();
+  el.innerHTML=`<h2 class="h">Freunde</h2><p>Gib deinen Spieler-Code an Freunde weiter. Wer dich hinzufügt, steht auch in deiner Liste.</p>
+  <div class="mycode"><small>Dein Spieler-Code</small><b class="h">${fmtCode(S.code)}</b><button class="btn y" data-cp><span>Kopieren</span></button></div>
+  <form id="ff" class="addf"><input class="inp" id="fc" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Code, z. B. ABC-123" aria-label="Spieler-Code eines Freundes"><button class="btn y" type="submit"><span>Hinzufügen</span></button></form>
+  <p id="fmsg" class="fmsg"></p>
+  <h3 class="h" style="margin:6px 0 8px;font-size:20px">Freundesliste (${ids.length})</h3>`+
+  (ids.length?ids.map((id,k)=>{const d=FR[id]||{},on=now-num(d.at)<300000;return `<div class="frow"><span class="av" style="background:${['#ff5a5a','#b047ff','#4fc932','#259dff','#ff9a1a','#2bc4a0'][k%6]}">${esc((nm[id]||'?').charAt(0).toUpperCase())}</span><span><span class="h" style="font-size:18px">${esc(nm[id]||'Spieler')}</span><br><small>${d.level?'Insel '+num(d.level,999)+' · '+fmt(num(d.coins))+' Münzen':'noch keine Insel'}</small></span><span class="dot ${on?'on':''}" title="${on?'gerade aktiv':'nicht aktiv'}"></span><button class="xb" data-rm="${esc(id)}" aria-label="Freund entfernen">×</button></div>`}).join(''):'<p>Noch keine Freunde. Gib oben den Code eines Freundes ein.</p>')+
+  `<button class="btn" data-x><span>Schließen</span></button>`;
+  const m=el.querySelector('#fmsg');if(msg){m.textContent=msg[0];m.className='fmsg '+(msg[1]?'ok':'err')}
+  el.querySelector('[data-x]').onclick=c;
+  el.querySelector('[data-cp]').onclick=async()=>{try{await navigator.clipboard.writeText(fmtCode(S.code));toast('Code kopiert')}catch(e){toast('Kopieren nicht möglich – Code: '+fmtCode(S.code))}};
+  el.querySelector('#ff').onsubmit=async e=>{e.preventDefault();const v=el.querySelector('#fc').value,err=await addFriend(v);draw(err?[err,0]:['Freund hinzugefügt!',1])};
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const id=b.dataset.rm;S.friends=S.friends.filter(x=>x!==id);if(!S.unfr.includes(id))S.unfr.push(id);save();push(true);updFriendBtn();draw(['Freund entfernt',1])})};draw()});
+}
+// ---------- Sturm-Ausgrabung: 4 Löcher, 3 voll, 1 leer
+function islandMini(L,builds){const TH=theme(L);let s=`<svg class="isl" viewBox="40 40 320 320"><defs><radialGradient id="msea" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="${TH.sea[0]}"/><stop offset="1" stop-color="${TH.sea[2]}"/></radialGradient></defs><circle cx="200" cy="200" r="158" fill="url(#msea)" stroke="${TH.ring[0]}" stroke-width="8" stroke-dasharray="30 14"/><path d="M60 210c-10-80 60-150 150-150s150 50 140 140-40 150-140 150S70 300 60 210z" fill="${TH.sa}"/><path d="M75 205c-6-68 55-128 135-128s132 44 124 122-38 130-124 130S80 280 75 205z" fill="${TH.g1}"/>`;
+ [...LM.keys()].sort((a,b)=>LM[a][2]-LM[b][2]).forEach(i=>{s+=lmSVG(i,builds[i]||0,LM[i][1],LM[i][2],!(builds[i]>0),0,L)});return s+'</svg>'}
+async function stormDig(){
+ const fl=Object.entries(FR).filter(([id,d])=>d&&typeof d==='object'&&S.friends.includes(id));let who,L,builds;
+ if(fl.length){const [id,d]=fl[Math.floor(Math.random()*fl.length)];who=(await names([id]))[id];L=Math.max(1,Math.min(MAXL,num(d.level,MAXL)||1));builds=cleanB(d.builds)}
+ else{const b=BOTS[Math.floor(Math.random()*BOTS.length)];who=b[0];L=Math.max(1,Math.min(MAXL,S.level+Math.floor(Math.random()*3)-1));builds=[0,1,2,3,4].map(()=>Math.floor(Math.random()*5))}
+ const per=Math.round(120*scaleAt(L)/5)*5*S.mult,holes=[1,1,1,0].sort(()=>Math.random()-.5);let found=0,total=0,over=false;
+ await sheet(`<h2 class="h" style="text-align:center">Sturm-Ausgrabung!</h2><p style="text-align:center"></p>${islandMini(L,builds)}<div class="dg">${holes.map((_,k)=>`<button class="dig" data-h="${k}">${ic('raid')}<span>Graben</span></button>`).join('')}</div><div id="dres"></div>`,(el,c)=>{
+  el.querySelector('p').textContent='Der Sturm hat dich zur Insel von '+who+' geweht (Insel '+L+'). 3 Löcher sind voller Münzen, 1 ist leer. Jedes volle Loch: '+fmt(per)+' Münzen.';
+  const end=()=>{over=true;el.querySelectorAll('.dig').forEach((b,k)=>{b.disabled=true;if(!b.classList.contains('open')){b.style.opacity=.55;b.innerHTML=holes[k]?`${ic('coin')}<span>${fmt(per)}</span>`:'<span>leer</span>'}});
+   const [cls,txt]=found===3?['p','Perfekte Ausgrabung!']:found>0?['g','Gute Ausgrabung!']:['n','Leider nichts gefunden'];
+   el.querySelector('#dres').innerHTML=`<div class="dres ${cls}">${txt}</div><div class="big">+${fmt(total)}</div><button class="btn y" data-x><span>${found?'Einsacken':'Weiter'}</span></button>`;el.querySelector('[data-x]').onclick=c};
+  el.querySelectorAll('.dig').forEach(b=>b.onclick=()=>{if(over||b.classList.contains('open'))return;const k=+b.dataset.h;b.classList.add('open');
+   if(holes[k]){found++;total+=per;b.classList.add('gold');b.innerHTML=`${ic('coin')}<span>+${fmt(per)}</span>`;if(found===3)end()}
+   else{b.classList.add('empty');b.innerHTML='<span>leer!</span>';end()}})});
+ if(total)gain(total);
+}
 async function friendAttack(){
- const list=Object.entries(FR).filter(([,d])=>d&&typeof d==='object').sort((a,b)=>num(b[1].at)-num(a[1].at)).slice(0,6);
+ const list=Object.entries(FR).filter(([id,d])=>d&&typeof d==='object'&&S.friends.includes(id)).sort((a,b)=>num(b[1].at)-num(a[1].at)).slice(0,6);
  if(!DB||!list.length){
-  await sheet(`<h2 class="h">Freunde-Angriff</h2><p>${DB?'Noch keine Freunde auf der Insel-Karte. Teile das Spiel mit deinen Freunden (Teilen-Button oben), damit sie mitspielen. Sobald sie gespielt haben, kannst du sie hier angreifen.':'Freunde-Angriffe gehen nur, wenn du angemeldet bist und das Spiel über seinen Claude-Link öffnest.'}</p><p>Bis dahin: Angriff auf eine Bot-Insel!</p><button class="btn y" data-x><span>Los</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c);
+  await sheet(`<h2 class="h">Freunde-Angriff</h2><p>${DB?'Du hast noch keine Freunde in deiner Freundesliste. Tippe oben auf den Freunde-Button und gib den Spieler-Code eines Freundes ein. Danach kannst du ihn hier angreifen.':'Freunde-Angriffe gehen nur, wenn du angemeldet bist und das Spiel über seinen Claude-Link öffnest.'}</p><p>Bis dahin: Angriff auf eine Bot-Insel!</p><button class="btn y" data-x><span>Los</span></button>`,(el,c)=>el.querySelector('[data-x]').onclick=c);
   return attack();
  }
  const sc=scale(),m=S.mult,nm=await names(list.map(x=>x[0]));let pickId=null;
@@ -779,6 +850,7 @@ function adminPanel(){
   el.querySelector('[data-x]').onclick=c;el.querySelector('[data-l]').onclick=()=>{adminOk=false;c()}};draw()});
 }
 $('bAlb').onclick=()=>{if(!busy)album(S.level)};
+$('bFr').onclick=()=>{if(!busy)friendsSheet()};updFriendBtn();
 $('bShop').onclick=()=>{if(!busy)skinShop()};applySkin();applyChar();
 $('ov').onclick=e=>{if(e.target===$('ov')&&closeCb&&!busy)closeCb()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('ov').classList.contains('on')){e.preventDefault();roll()}});
